@@ -47,6 +47,10 @@ export type VoxCreditId = (typeof VOX_CREDITS)[number]['id'];
 
 export const CONTACT_EMAIL = 'contact@penkosoftware.org';
 
+// Apps open for volunteer testing (the Volunteer page). The web version of Penko Cuentas Claras is a separate
+// Flutter build hosted on its own subdomain (GitHub Pages, like adventure.penkosoftware.org).
+export const CUENTAS_WEB_URL = 'https://cuentas.penkosoftware.org/';
+
 // The Roadmap section shows only these, the apps being built next
 export const NEXT_UP_IDS = ['penko-calc', 'penko-note', 'penko-slide'];
 
@@ -289,7 +293,7 @@ export const PRODUCTS: Product[] = [
     name: 'Penko Glow',
     description: 'Personal transformation and wellness system with analysis, planning, and guidance for self-improvement. Powered by glowscope.app.',
     category: ProductCategory.WELLNESS,
-    iconName: 'Sparkles',
+    iconName: 'Sun',
     features: ['Personal Analysis', 'Goal Planning', 'Progress Tracking', 'Professional Guidance', 'Privacy-First', 'Mobile App'],
     status: 'coming-soon'
   }

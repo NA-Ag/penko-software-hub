@@ -11,6 +11,7 @@ export type SitePath =
   | ''
   | 'privacy.html'
   | 'products/'
+  | 'volunteer/'
   | 'vox/'
   | 'vox/privacy/'
   | 'vox/terms/'
@@ -18,12 +19,13 @@ export type SitePath =
   | 'vox/press/'
   | 'vox/credits/';
 
-export type PageKey = 'home' | 'plaza-privacy' | 'products' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
+export type PageKey = 'home' | 'plaza-privacy' | 'products' | 'volunteer' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
 
 export const PAGE_PATHS: Record<PageKey, SitePath> = {
   home: '',
   'plaza-privacy': 'privacy.html',
   products: 'products/',
+  volunteer: 'volunteer/',
   vox: 'vox/',
   'vox-privacy': 'vox/privacy/',
   'vox-terms': 'vox/terms/',

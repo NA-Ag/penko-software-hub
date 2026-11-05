@@ -36,7 +36,7 @@ import type { VoxCreditId } from '../../constants';
 
 export interface Docs {
   // <title> and meta description for each page, used when pre-rendering every language
-  meta: Record<'home' | 'plazaPrivacy' | 'products' | 'vox' | 'voxPrivacy' | 'voxTerms' | 'voxGuide' | 'voxPress' | 'voxCredits', PageMeta>;
+  meta: Record<'home' | 'plazaPrivacy' | 'products' | 'volunteer' | 'vox' | 'voxPrivacy' | 'voxTerms' | 'voxGuide' | 'voxPress' | 'voxCredits', PageMeta>;
 
   common: {
     lastUpdated: string; // label, e.g. "Last updated"
@@ -60,6 +60,25 @@ export interface Docs {
     teaserBody: string;
     whyTitle: string;
     whyBody: string[];
+  };
+
+  // The Volunteer section: apps anyone can test for free before they're finished
+  volunteer: {
+    title: string;
+    intro: string;
+    howTitle: string;
+    how: string[]; // numbered steps
+    nowTitle: string;
+    freeBadge: string;
+    cuentasDesc: string;
+    cuentasOpen: string; // button that opens the web version
+    cuentasNote: string;
+    feedbackTitle: string;
+    feedbackBody: string; // how to use the app's own feedback form (no email address shown: keeps spam out)
+    privacyTitle: string;
+    privacyBody: string;
+    moreTitle: string;
+    moreBody: string;
   };
 
   vox: {

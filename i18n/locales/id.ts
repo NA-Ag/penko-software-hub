@@ -149,6 +149,7 @@ export const ui: Translation = {
 
   // Studio structure: free Plaza apps funded by paid apps
   navPaidApps: 'Aplikasi berbayar',
+  navVolunteer: 'Relawan',
   studioLine: 'Penko Software membuat aplikasi gratis dan open source (Penko Plaza) dan mendanainya lewat aplikasi berbayar seperti Penko Vox.',
   fundingTitle: 'Bagaimana Penko didanai',
   fundingBody: 'Aplikasi Penko Plaza gratis dan open source. Kami mendanainya dengan membuat beberapa aplikasi berbayar yang terspesialisasi, seperti Penko Vox: Japanese. Membelinya bersifat opsional, dan langsung mendukung aplikasi gratis kami.',

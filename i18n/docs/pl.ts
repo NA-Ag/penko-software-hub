@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: 'Aplikacje płatne | Penko Software',
       description: 'Płatne aplikacje od Penko Software, które finansują nasze darmowe aplikacje open source w Penko Plaza. Zaczynamy od Penko Vox: Japanese.',
     },
+    volunteer: {
+      title: 'Testy wolontariackie | Penko Software',
+      description: 'Wypróbuj za darmo nowe aplikacje Penko, zanim zostaną ukończone, i pomóż je ulepszyć, mówiąc nam, co działa, a co nie.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | Nauka japońskiego z AI offline',
       description: 'Ucz się japońskiego, rozmawiając. Penko Vox: Japanese to prywatny tutor AI działający offline, z 38 scenariuszami rozmów od JLPT N5 do N1, rozmowami głosowymi i RPG Kotoba Islands. Teraz we wczesnym dostępie na Steam.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Aplikacje Penko Plaza są darmowe, open source na licencji GPL-3.0 i takie pozostaną. Tworzenie i utrzymywanie ich wymaga czasu, dlatego finansujemy tę pracę, tworząc niewielką liczbę specjalistycznych aplikacji płatnych.',
       'Nasze płatne aplikacje mają zamknięty kod źródłowy i są sprzedawane w sklepach takich jak Steam. Kierują się tymi samymi wartościami: działają na Twoim urządzeniu, działają offline i nie zbierają Twoich danych osobowych.',
     ],
+  },
+
+  volunteer: {
+    title: 'Testy wolontariackie',
+    intro: 'Wypróbuj aplikacje Penko, zanim zostaną ukończone, za darmo, i powiedz nam, co działa, a co nie. Każde zgłoszenie pomaga ulepszyć tę aplikację i kolejne aplikacje Penko.',
+    howTitle: 'Jak to działa',
+    how: [
+      'Wybierz aplikację poniżej i otwórz ją. Większość działa prosto w przeglądarce, bez instalowania, na telefonach (także iPhone), tabletach i komputerach.',
+      'Używaj jej tak, jak zwykle: lekcje, przyciski, wszystko. Nie ma złego sposobu testowania.',
+      'Coś nie działa, jest niejasne albo czegoś brakuje? Napisz nam przez "Write to us" w ustawieniach aplikacji.',
+    ],
+    nowTitle: 'Teraz w testach',
+    freeBadge: 'Za darmo · open source',
+    cuentasDesc: 'Matematyka i codzienne pieniądze z pingwinem Penko: działania pisemne, tabliczka mnożenia, budżet, kredyty i oszczędzanie, krok po kroku. Stworzona dla uczniów i dorosłych w Meksyku, po hiszpańsku i angielsku.',
+    cuentasOpen: 'Otwórz w przeglądarce',
+    cuentasNote: 'Bez konta i bez instalowania. Twoje postępy zostają w Twojej przeglądarce.',
+    feedbackTitle: 'Powiedz nam, co znalazłeś',
+    feedbackBody: 'W aplikacji otwórz ustawienia (Settings) i dotknij "Write to us". Wybierz, czego dotyczy zgłoszenie, opisz, co się stało (który ekran i co robiłeś tuż przedtem), i wyślij. Trafia prosto do nas, a zajmuje mniej niż minutę.',
+    privacyTitle: 'Twoja prywatność',
+    privacyBody: 'Aplikacje testowe działają według tych samych zasad co wszystko, co tworzymy: bez kont, bez śledzenia, bez reklam. Widzimy tylko to, co sam zdecydujesz się nam wysłać.',
+    moreTitle: 'Wkrótce więcej aplikacji do testowania',
+    moreBody: 'Nowe aplikacje Penko będą tu otwierane do testów, zanim trafią do Penko Plaza. Zajrzyj później albo obserwuj Penko Software na GitHubie.',
   },
 
   vox: {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, Calculator, LucideIcon, Music, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Calculator, LucideIcon, Music } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { PRODUCTS } from '../constants';
 import { sitePath } from '../lib/sitePaths';
@@ -42,7 +42,6 @@ const WhatsNew: React.FC = () => {
             />
             <div className="flex flex-col justify-center gap-2 min-w-0">
               <span className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-                <Sparkles size={11} />
                 {t.earlyAccessBadge}
               </span>
               <p className="text-sm font-semibold text-white leading-snug">{t.newsUpdate1}</p>

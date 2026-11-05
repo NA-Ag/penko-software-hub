@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: 'Ứng dụng trả phí | Penko Software',
       description: 'Các ứng dụng trả phí của Penko Software, dùng để tài trợ cho các ứng dụng Penko Plaza miễn phí, mã nguồn mở. Bắt đầu với Penko Vox: Japanese.',
     },
+    volunteer: {
+      title: 'Thử nghiệm tình nguyện | Penko Software',
+      description: 'Dùng thử miễn phí các ứng dụng Penko mới trước khi hoàn thiện, và giúp chúng tôi cải thiện bằng cách cho biết điều gì hoạt động, điều gì chưa.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | Học tiếng Nhật với AI ngoại tuyến',
       description: 'Học tiếng Nhật bằng cách trò chuyện. Penko Vox: Japanese là gia sư AI riêng tư, ngoại tuyến với 38 tình huống hội thoại từ JLPT N5–N1, cuộc gọi thoại và game nhập vai Kotoba Islands. Nay đã có trên Steam ở dạng Early Access.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Các ứng dụng Penko Plaza miễn phí, mã nguồn mở theo giấy phép GPL-3.0 và sẽ luôn như vậy. Việc xây dựng và duy trì chúng cần thời gian, vì vậy chúng tôi tài trợ cho công việc này bằng cách tạo ra một số ít ứng dụng trả phí chuyên biệt.',
       'Các ứng dụng trả phí của chúng tôi là mã nguồn đóng và được bán qua các cửa hàng như Steam. Chúng theo cùng những giá trị: chạy trên thiết bị của bạn, hoạt động ngoại tuyến và không thu thập dữ liệu cá nhân của bạn.',
     ],
+  },
+
+  volunteer: {
+    title: 'Thử nghiệm tình nguyện',
+    intro: 'Dùng thử các ứng dụng Penko trước khi hoàn thiện, miễn phí, và cho chúng tôi biết điều gì hoạt động, điều gì chưa. Mỗi phản hồi giúp ứng dụng này và các ứng dụng Penko sau tốt hơn.',
+    howTitle: 'Cách thức',
+    how: [
+      'Chọn một ứng dụng bên dưới và mở ra. Hầu hết chạy ngay trong trình duyệt, không cần cài đặt, trên điện thoại (cả iPhone), máy tính bảng và máy tính.',
+      'Dùng như bạn vẫn dùng: bài học, nút bấm, mọi thứ. Không có cách thử nào là sai.',
+      'Gặp chỗ bị lỗi, khó hiểu hoặc còn thiếu? Hãy báo cho chúng tôi qua "Write to us" trong phần cài đặt của ứng dụng.',
+    ],
+    nowTitle: 'Đang thử nghiệm',
+    freeBadge: 'Miễn phí · mã nguồn mở',
+    cuentasDesc: 'Toán và tiền bạc hằng ngày cùng chim cánh cụt Penko: cộng theo cột, bảng cửu chương, ngân sách, khoản vay và tiết kiệm, từng bước một. Dành cho học sinh và người lớn ở Mexico, bằng tiếng Tây Ban Nha và tiếng Anh.',
+    cuentasOpen: 'Mở trong trình duyệt',
+    cuentasNote: 'Không cần tài khoản, không cần cài đặt. Tiến độ của bạn được lưu trong chính trình duyệt của bạn.',
+    feedbackTitle: 'Cho chúng tôi biết bạn thấy gì',
+    feedbackBody: 'Trong ứng dụng, mở phần cài đặt (Settings) và chạm vào "Write to us". Chọn chủ đề, kể lại chuyện gì đã xảy ra (màn hình nào và bạn vừa làm gì trước đó) rồi gửi. Tin nhắn đến thẳng chỗ chúng tôi, chưa tới một phút.',
+    privacyTitle: 'Quyền riêng tư của bạn',
+    privacyBody: 'Ứng dụng thử nghiệm tuân theo cùng quy tắc như mọi thứ chúng tôi làm: không tài khoản, không theo dõi, không quảng cáo. Chúng tôi chỉ thấy những gì bạn chọn gửi.',
+    moreTitle: 'Sắp có thêm ứng dụng để thử',
+    moreBody: 'Các ứng dụng Penko mới sẽ mở ở đây để thử nghiệm trước khi đến Penko Plaza. Hãy quay lại, hoặc theo dõi Penko Software trên GitHub.',
   },
 
   vox: {

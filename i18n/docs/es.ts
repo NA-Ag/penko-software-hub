@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: 'Apps de pago | Penko Software',
       description: 'Apps de pago de Penko Software que financian las apps gratuitas y de código abierto de Penko Plaza. Empezamos con Penko Vox: Japanese.',
     },
+    volunteer: {
+      title: 'Pruebas voluntarias | Penko Software',
+      description: 'Prueba gratis las nuevas apps de Penko antes de que estén terminadas y ayúdanos a mejorarlas contándonos qué funciona y qué no.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | Inmersión en japonés con IA sin conexión',
       description: 'Aprende japonés conversando. Penko Vox: Japanese es un tutor de IA privado y sin conexión con 38 escenarios de conversación en los niveles JLPT N5–N1, llamadas de voz y el RPG Kotoba Islands. Ahora en Acceso anticipado en Steam.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Las apps de Penko Plaza son gratuitas, de código abierto bajo la licencia GPL-3.0, y seguirán siéndolo. Crearlas y mantenerlas lleva tiempo, así que financiamos ese trabajo con un pequeño número de apps de pago especializadas.',
       'Nuestras apps de pago son de código cerrado y se venden en tiendas como Steam. Siguen los mismos valores: funcionan en tu propio dispositivo, sin conexión, y no recopilan tus datos personales.',
     ],
+  },
+
+  volunteer: {
+    title: 'Pruebas voluntarias',
+    intro: 'Prueba las apps de Penko antes de que estén terminadas, gratis, y cuéntanos qué funciona y qué no. Cada reporte ayuda a mejorar esta app y las próximas apps de Penko.',
+    howTitle: 'Cómo funciona',
+    how: [
+      'Elige una app de abajo y ábrela. Casi todas funcionan directo en tu navegador, sin instalar nada, en teléfonos (también iPhone), tabletas y computadoras.',
+      'Úsala como lo harías normalmente: lecciones, botones, todo. No hay una forma incorrecta de probar.',
+      '¿Encontraste algo que no funciona, que confunde o que falta? Cuéntanos con "Escríbenos" en los Ajustes de la app.',
+    ],
+    nowTitle: 'En prueba ahora',
+    freeBadge: 'Gratis · código abierto',
+    cuentasDesc: 'Matemáticas y dinero de todos los días con Penko, la pingüina: sumas en columna, tablas de multiplicar, presupuestos, préstamos y ahorro, paso a paso. Hecha para estudiantes y adultos en México, en español e inglés.',
+    cuentasOpen: 'Abrir en tu navegador',
+    cuentasNote: 'Sin cuenta y sin instalar nada. Tu avance se queda en tu propio navegador.',
+    feedbackTitle: 'Cuéntanos qué encontraste',
+    feedbackBody: 'En la app, abre Ajustes y toca "Escríbenos". Elige de qué se trata, cuenta qué pasó (en qué pantalla y qué hiciste justo antes) y envíalo. Nos llega directo y toma menos de un minuto.',
+    privacyTitle: 'Tu privacidad',
+    privacyBody: 'Las apps en prueba siguen las mismas reglas que todo lo que hacemos: sin cuentas, sin rastreo, sin anuncios. Solo vemos lo que tú decides mandarnos.',
+    moreTitle: 'Pronto, más apps para probar',
+    moreBody: 'Las nuevas apps de Penko se abrirán aquí para pruebas antes de llegar a Penko Plaza. Vuelve pronto o sigue a Penko Software en GitHub.',
   },
 
   vox: {

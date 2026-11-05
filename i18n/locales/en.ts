@@ -167,6 +167,7 @@ export const ui: Translation = {
 
   // Studio structure: free Plaza apps funded by paid apps
   navPaidApps: 'Paid apps',
+  navVolunteer: 'Volunteer',
   studioLine: 'Penko Software makes free, open-source apps (Penko Plaza) and funds them with paid apps like Penko Vox.',
   fundingTitle: 'How Penko is funded',
   fundingBody: 'Penko Plaza apps are free and open source. We fund them by making a few specialized paid apps, like Penko Vox: Japanese. Buying one is optional, and it directly supports the free apps.',

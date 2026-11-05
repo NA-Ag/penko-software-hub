@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: 'Ücretli uygulamalar | Penko Software',
       description: 'Penko Software\'in, ücretsiz ve açık kaynaklı Penko Plaza uygulamalarımızı destekleyen ücretli uygulamaları. İlk uygulama: Penko Vox: Japanese.',
     },
+    volunteer: {
+      title: 'Gönüllü test | Penko Software',
+      description: 'Yeni Penko uygulamalarını bitmeden önce ücretsiz deneyin; neyin çalışıp neyin çalışmadığını söyleyerek onları geliştirmemize yardım edin.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | Çevrimdışı yapay zekâ ile Japonca',
       description: 'Japoncayı konuşarak öğrenin. Penko Vox: Japanese; JLPT N5–N1 seviyelerinde 38 konuşma senaryosu, sesli aramalar ve Kotoba Islands RPG\'si sunan, gizliliğe saygılı, çevrimdışı bir yapay zekâ öğretmenidir. Şu anda Steam\'de Erken Erişimde.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Penko Plaza uygulamaları ücretsizdir, GPL-3.0 lisansı altında açık kaynaklıdır ve öyle kalacaktır. Bunları geliştirmek ve sürdürmek zaman alır; bu yüzden çalışmayı az sayıda özelleşmiş ücretli uygulama yaparak finanse ediyoruz.',
       'Ücretli uygulamalarımız kapalı kaynaklıdır ve Steam gibi mağazalar üzerinden satılır. Aynı değerleri paylaşırlar: kendi cihazınızda çalışır, çevrimdışı çalışır ve kişisel verilerinizi toplamaz.',
     ],
+  },
+
+  volunteer: {
+    title: 'Gönüllü test',
+    intro: 'Penko uygulamalarını bitmeden önce ücretsiz deneyin ve neyin çalışıp neyin çalışmadığını bize söyleyin. Her bildirim bu uygulamayı ve sonraki Penko uygulamalarını daha iyi yapar.',
+    howTitle: 'Nasıl çalışır',
+    how: [
+      'Aşağıdan bir uygulama seçip açın. Çoğu hiçbir şey kurmadan doğrudan tarayıcıda; telefonda (iPhone dahil), tablette ve bilgisayarda çalışır.',
+      'Normalde nasıl kullanıyorsanız öyle kullanın: dersler, düğmeler, her şey. Test etmenin yanlış bir yolu yok.',
+      'Bozuk, kafa karıştırıcı ya da eksik bir şey mi buldunuz? Uygulamanın ayarlarındaki "Write to us" ile bize bildirin.',
+    ],
+    nowTitle: 'Şu an testte',
+    freeBadge: 'Ücretsiz · açık kaynak',
+    cuentasDesc: 'Penguen Penko ile matematik ve günlük para: alt alta toplama, çarpım tablosu, bütçe, krediler ve birikim, adım adım. Meksika\'daki öğrenciler ve yetişkinler için, İspanyolca ve İngilizce.',
+    cuentasOpen: 'Tarayıcıda aç',
+    cuentasNote: 'Hesap yok, kurulacak bir şey yok. İlerlemeniz kendi tarayıcınızda kalır.',
+    feedbackTitle: 'Bulduklarınızı anlatın',
+    feedbackBody: 'Uygulamada ayarları (Settings) açıp "Write to us"a dokunun. Konuyu seçin, ne olduğunu anlatın (hangi ekran ve hemen öncesinde ne yaptınız) ve gönderin. Doğrudan bize ulaşır ve bir dakikadan kısa sürer.',
+    privacyTitle: 'Gizliliğiniz',
+    privacyBody: 'Test uygulamaları yaptığımız her şeyle aynı kurallara uyar: hesap yok, takip yok, reklam yok. Yalnızca bize göndermeyi seçtiğiniz şeyi görürüz.',
+    moreTitle: 'Yakında test edilecek başka uygulamalar',
+    moreBody: 'Yeni Penko uygulamaları Penko Plaza\'ya gelmeden önce burada teste açılacak. Tekrar uğrayın ya da GitHub\'da Penko Software\'i takip edin.',
   },
 
   vox: {

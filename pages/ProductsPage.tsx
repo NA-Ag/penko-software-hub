@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Heart, Sparkles } from 'lucide-react';
+import { ArrowRight, Heart } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { useDocs } from '../i18n/docs';
 import { sitePath } from '../lib/sitePaths';
@@ -27,7 +27,6 @@ const ProductsPage: React.FC = () => {
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
-              <Sparkles size={12} />
               {t.earlyAccessBadge}
             </span>
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/15 text-slate-300 text-xs font-medium">{t.voxFullRelease}</span>

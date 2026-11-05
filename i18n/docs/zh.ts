@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: '付费应用 | Penko Software',
       description: 'Penko Software 的付费应用，为 Penko Plaza 中免费的开源应用提供资金。首款应用是 Penko Vox: Japanese。',
     },
+    volunteer: {
+      title: '志愿测试 | Penko Software',
+      description: '在新的 Penko 应用完成之前免费试用，告诉我们哪些好用、哪些不好用，帮助我们把它做得更好。',
+    },
     vox: {
       title: 'Penko Vox: Japanese | 离线 AI 日语沉浸学习',
       description: '在对话中学日语。Penko Vox: Japanese 是一位私密的离线 AI 导师，提供涵盖 JLPT N5–N1 的 38 个对话场景、语音通话和 Kotoba Islands 角色扮演游戏。现已在 Steam 抢先体验。',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Penko Plaza 的应用免费，依据 GPL-3.0 许可证开源，并且将一直如此。开发和维护它们需要时间，因此我们通过制作少量专业的付费应用来为这项工作提供资金。',
       '我们的付费应用是闭源的，通过 Steam 等商店销售。它们遵循同样的理念：在您自己的设备上运行，可离线使用，并且不收集您的个人数据。',
     ],
+  },
+
+  volunteer: {
+    title: '志愿测试',
+    intro: '在 Penko 应用完成之前免费试用，并告诉我们哪些好用、哪些不好用。每一条反馈都会让这个应用和之后的 Penko 应用变得更好。',
+    howTitle: '怎么参与',
+    how: [
+      '在下面选一个应用打开。大多数应用直接在浏览器里运行，无需安装，手机（包括 iPhone）、平板和电脑都能用。',
+      '像平时一样使用：课程、按钮，什么都可以。测试没有错误的方式。',
+      '发现了坏掉的、让人困惑的或缺少的地方？用应用设置里的“Write to us”告诉我们。',
+    ],
+    nowTitle: '正在测试',
+    freeBadge: '免费 · 开源',
+    cuentasDesc: '和企鹅 Penko 一起学数学和日常理财：竖式加减、乘法表、预算、贷款和储蓄，一步一步来。为墨西哥的学生和成年人制作，有西班牙语和英语。',
+    cuentasOpen: '在浏览器中打开',
+    cuentasNote: '无需账号，无需安装。你的进度只保存在你自己的浏览器里。',
+    feedbackTitle: '告诉我们你发现了什么',
+    feedbackBody: '在应用里打开设置（Settings），点“Write to us”。选择问题类型，写下发生了什么（在哪个页面、之前刚做了什么），然后发送。消息会直接到我们这里，不到一分钟就能完成。',
+    privacyTitle: '你的隐私',
+    privacyBody: '测试应用和我们做的一切遵循同样的规则：没有账号，没有追踪，没有广告。我们只能看到你选择发给我们的内容。',
+    moreTitle: '很快会有更多应用可以测试',
+    moreBody: '新的 Penko 应用在进入 Penko Plaza 之前会先在这里开放测试。欢迎再来看看，或在 GitHub 上关注 Penko Software。',
   },
 
   vox: {

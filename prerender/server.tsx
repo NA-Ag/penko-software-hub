@@ -16,6 +16,7 @@ const META_KEYS = {
   home: 'home',
   'plaza-privacy': 'plazaPrivacy',
   products: 'products',
+  volunteer: 'volunteer',
   vox: 'vox',
   'vox-privacy': 'voxPrivacy',
   'vox-terms': 'voxTerms',

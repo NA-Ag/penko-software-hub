@@ -148,6 +148,7 @@ export const ui: Translation = {
 
   // Studio structure: free Plaza apps funded by paid apps
   navPaidApps: 'Kostenpflichtige Apps',
+  navVolunteer: 'Mitmachen',
   studioLine: 'Penko Software entwickelt kostenlose Open-Source-Apps (Penko Plaza) und finanziert sie mit kostenpflichtigen Apps wie Penko Vox.',
   fundingTitle: 'Wie Penko finanziert wird',
   fundingBody: 'Die Apps von Penko Plaza sind kostenlos und Open Source. Wir finanzieren sie, indem wir einige spezialisierte kostenpflichtige Apps entwickeln, wie Penko Vox: Japanese. Ein Kauf ist freiwillig und unterstützt direkt die kostenlosen Apps.',

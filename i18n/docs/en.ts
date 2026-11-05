@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: 'Paid apps | Penko Software',
       description: 'Paid apps from Penko Software that fund our free, open-source Penko Plaza apps. Starting with Penko Vox: Japanese.',
     },
+    volunteer: {
+      title: 'Volunteer testing | Penko Software',
+      description: 'Try new Penko apps for free before they\'re finished, and help shape them by telling us what works and what doesn\'t.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | Offline AI Japanese immersion',
       description: 'Learn Japanese by talking. Penko Vox: Japanese is a private, offline AI tutor with 38 conversation scenarios across JLPT N5–N1, voice calls and the Kotoba Islands RPG. Now in Early Access on Steam.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Penko Plaza apps are free, open source under the GPL-3.0 licence, and will stay that way. Building and maintaining them takes time, so we fund the work by making a small number of specialized paid apps.',
       'Our paid apps are closed source and sold through stores like Steam. They follow the same values: they run on your own device, work offline, and don\'t collect your personal data.',
     ],
+  },
+
+  volunteer: {
+    title: 'Volunteer testing',
+    intro: 'Try Penko apps before they\'re finished, for free, and tell us what works and what doesn\'t. Every report helps make this app, and the next Penko apps, better.',
+    howTitle: 'How it works',
+    how: [
+      'Pick an app below and open it. Most run right in your browser, with nothing to install, on phones (iPhone too), tablets and computers.',
+      'Use it the way you normally would: lessons, buttons, everything. There\'s no wrong way to test.',
+      'Found something broken, confusing or missing? Tell us with "Write to us" in the app\'s Settings.',
+    ],
+    nowTitle: 'Testing now',
+    freeBadge: 'Free · open source',
+    cuentasDesc: 'Math and everyday money with Penko the penguin: sums in columns, times tables, budgets, loans and savings, step by step. Made for students and adults in Mexico, in Spanish and English.',
+    cuentasOpen: 'Open in your browser',
+    cuentasNote: 'No account and nothing to install. Your progress stays in your own browser.',
+    feedbackTitle: 'Tell us what you found',
+    feedbackBody: 'In the app, open Settings and tap "Write to us". Choose what it\'s about, describe what happened (which screen, and what you did just before) and send it. It comes straight to us, and it takes less than a minute.',
+    privacyTitle: 'Your privacy',
+    privacyBody: 'Test apps follow the same rules as everything we make: no accounts, no tracking, no ads. We only see what you choose to send us.',
+    moreTitle: 'More apps to test soon',
+    moreBody: 'New Penko apps will open here for testing before they reach Penko Plaza. Check back, or follow Penko Software on GitHub.',
   },
 
   vox: {

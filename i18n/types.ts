@@ -177,6 +177,7 @@ export interface Translation {
 
   // Studio structure: free Plaza apps funded by paid apps
   navPaidApps: string;
+  navVolunteer: string; // third section of the site switch: apps to test for free
   studioLine: string;
   fundingTitle: string;
   fundingBody: string;

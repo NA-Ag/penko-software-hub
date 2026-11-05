@@ -5,7 +5,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { AppProvider } from '../AppContext';
 import SitePage, { PageId } from '../pages/SitePage';
 import { docs } from '../i18n/docs/en';
-import { VOX_CREDITS } from '../constants';
+import { CUENTAS_WEB_URL, VOX_CREDITS } from '../constants';
 import { loadLocale } from '../i18n';
 import { loadDocs } from '../i18n/docs';
 import userEvent from '@testing-library/user-event';
@@ -88,6 +88,19 @@ describe('studio pages', () => {
     for (const section of docs.voxGuide.sections) {
       expect(screen.getByRole('link', { name: section.title }).getAttribute('href')).toBe(`#${section.id}`);
     }
+  });
+
+  it('volunteer page marks its section, opens Penko Cuentas Claras and points feedback to the in-app form', () => {
+    renderPage('volunteer', '../');
+    expect(screen.getByRole('heading', { level: 1, name: docs.volunteer.title })).toBeTruthy();
+    const sections = screen.getAllByRole('navigation', { name: 'Site sections' })[0];
+    expect(within(sections).getByRole('link', { name: 'Volunteer' }).getAttribute('aria-current')).toBe('page');
+    expect(within(sections).getByRole('link', { name: 'Paid apps' }).getAttribute('href')).toBe('../products/');
+    expect(screen.getByRole('link', { name: new RegExp(docs.volunteer.cuentasOpen) }).getAttribute('href')).toBe(CUENTAS_WEB_URL);
+    expect(screen.getByText(docs.volunteer.feedbackBody)).toBeTruthy();
+    // No email address in the feedback box: reports come through the app's form (spam protection)
+    const feedback = screen.getByRole('heading', { name: docs.volunteer.feedbackTitle }).closest('section');
+    expect(feedback?.textContent).not.toContain('@');
   });
 
   it('paid pages mark Paid apps as the current section and link back to Penko Plaza', () => {

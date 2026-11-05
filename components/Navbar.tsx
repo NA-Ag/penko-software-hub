@@ -18,7 +18,7 @@ export interface NavLink {
   external?: boolean;
 }
 
-export type SiteArea = 'plaza' | 'paid';
+export type SiteArea = 'plaza' | 'paid' | 'volunteer';
 
 interface NavbarProps {
   // Which half of the site this page belongs to; highlighted in the section switch
@@ -39,6 +39,7 @@ const SectionSwitch: React.FC<{ area: SiteArea; className?: string; onNavigate?:
   const sections: { id: SiteArea; href: string; label: string }[] = [
     { id: 'plaza', href: sitePath(''), label: 'Penko Plaza' },
     { id: 'paid', href: sitePath('products/'), label: t.navPaidApps },
+    { id: 'volunteer', href: sitePath('volunteer/'), label: t.navVolunteer },
   ];
   return (
     <nav aria-label={t.navSections} className={`flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 ${className}`}>

@@ -9,8 +9,9 @@ import ProductsPage from './ProductsPage';
 import VoxPage from './VoxPage';
 import PressPage from './PressPage';
 import CreditsPage from './CreditsPage';
+import VolunteerPage from './VolunteerPage';
 
-export type PageId = 'plaza-privacy' | 'products' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
+export type PageId = 'plaza-privacy' | 'products' | 'volunteer' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
 
 // Renders the page named by <html data-page="...">; each page has its own HTML file
 const SitePage: React.FC<{ page: PageId }> = ({ page }) => {
@@ -43,6 +44,12 @@ const SitePage: React.FC<{ page: PageId }> = ({ page }) => {
       );
     case 'products':
       return <StudioShell><ProductsPage /></StudioShell>;
+    case 'volunteer':
+      return (
+        <PageShell area="volunteer" brand="Penko Software" brandHref={sitePath('')} links={[]}>
+          <VolunteerPage />
+        </PageShell>
+      );
     case 'vox':
       return (
         <StudioShell extraLinks={[{ href: sitePath('vox/guide/'), label: docs.common.guide }, { href: '#support', label: docs.vox.support.title }]}>

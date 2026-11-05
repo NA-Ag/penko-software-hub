@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: 'Aplikasi berbayar | Penko Software',
       description: 'Aplikasi berbayar dari Penko Software yang mendanai aplikasi Penko Plaza kami yang gratis dan open source. Dimulai dengan Penko Vox: Japanese.',
     },
+    volunteer: {
+      title: 'Uji coba relawan | Penko Software',
+      description: 'Coba aplikasi Penko baru secara gratis sebelum selesai, dan bantu kami memperbaikinya dengan memberi tahu apa yang berfungsi dan apa yang tidak.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | Imersi bahasa Jepang dengan AI offline',
       description: 'Belajar bahasa Jepang lewat percakapan. Penko Vox: Japanese adalah tutor AI privat dan offline dengan 38 skenario percakapan dari JLPT N5–N1, panggilan suara, dan RPG Kotoba Islands. Kini dalam Early Access di Steam.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Aplikasi Penko Plaza gratis, open source di bawah lisensi GPL-3.0, dan akan tetap begitu. Membangun dan memeliharanya butuh waktu, jadi kami mendanai pekerjaan ini dengan membuat sejumlah kecil aplikasi berbayar yang terspesialisasi.',
       'Aplikasi berbayar kami bersifat closed source dan dijual lewat toko seperti Steam. Nilai-nilainya sama: berjalan di perangkatmu sendiri, bekerja secara offline, dan tidak mengumpulkan data pribadimu.',
     ],
+  },
+
+  volunteer: {
+    title: 'Uji coba relawan',
+    intro: 'Coba aplikasi Penko sebelum selesai, gratis, dan beri tahu kami apa yang berfungsi dan apa yang tidak. Setiap laporan membantu membuat aplikasi ini dan aplikasi Penko berikutnya lebih baik.',
+    howTitle: 'Cara kerjanya',
+    how: [
+      'Pilih aplikasi di bawah dan buka. Sebagian besar langsung berjalan di browser, tanpa perlu memasang apa pun, di ponsel (termasuk iPhone), tablet, dan komputer.',
+      'Gunakan seperti biasa: pelajaran, tombol, semuanya. Tidak ada cara yang salah untuk menguji.',
+      'Menemukan sesuatu yang rusak, membingungkan, atau kurang? Beri tahu kami lewat "Write to us" di pengaturan aplikasi.',
+    ],
+    nowTitle: 'Sedang diuji',
+    freeBadge: 'Gratis · sumber terbuka',
+    cuentasDesc: 'Matematika dan uang sehari-hari bersama Penko si penguin: penjumlahan bersusun, perkalian, anggaran, pinjaman, dan tabungan, langkah demi langkah. Dibuat untuk pelajar dan orang dewasa di Meksiko, dalam bahasa Spanyol dan Inggris.',
+    cuentasOpen: 'Buka di browser',
+    cuentasNote: 'Tanpa akun dan tanpa memasang apa pun. Kemajuanmu tersimpan di browsermu sendiri.',
+    feedbackTitle: 'Ceritakan apa yang kamu temukan',
+    feedbackBody: 'Di aplikasi, buka pengaturan (Settings) lalu ketuk "Write to us". Pilih topiknya, ceritakan apa yang terjadi (layar mana dan apa yang kamu lakukan sebelumnya), lalu kirim. Pesan langsung sampai ke kami dan butuh kurang dari semenit.',
+    privacyTitle: 'Privasimu',
+    privacyBody: 'Aplikasi uji coba mengikuti aturan yang sama dengan semua yang kami buat: tanpa akun, tanpa pelacakan, tanpa iklan. Kami hanya melihat apa yang kamu pilih untuk dikirim.',
+    moreTitle: 'Segera, lebih banyak aplikasi untuk diuji',
+    moreBody: 'Aplikasi Penko baru akan dibuka di sini untuk diuji sebelum masuk ke Penko Plaza. Kunjungi lagi, atau ikuti Penko Software di GitHub.',
   },
 
   vox: {

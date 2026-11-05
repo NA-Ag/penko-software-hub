@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import {
   BookOpenCheck, Brain, Cpu, Check, ChevronDown, CheckCircle2, ExternalLink, FileText, Gamepad2, GraduationCap, Heart,
-  KeyRound, Mail, Scale, MessageCircle, Mic, Minus, Monitor, Newspaper, PenLine, Phone, Rocket, Shield, Sparkles, TrendingUp, Volume2,
+  KeyRound, Mail, Scale, MessageCircle, Mic, Minus, Monitor, Newspaper, PenLine, Phone, Rocket, Shield, TrendingUp, Volume2,
   LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../AppContext';
@@ -79,7 +79,6 @@ const VoxPage: React.FC = () => {
           <div className="flex flex-col">
             <div className="flex flex-wrap items-center gap-2 mb-5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
-                <Sparkles size={12} />
                 {t.earlyAccessBadge}
               </span>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/15 text-slate-300 text-xs font-medium">{t.voxFullRelease}</span>
@@ -149,7 +148,7 @@ const VoxPage: React.FC = () => {
         <h2 className={h2Class}>{vox.pillarsTitle}</h2>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {vox.pillars.map((pillar, i) => {
-            const Icon = PILLAR_ICONS[i] ?? Sparkles;
+            const Icon = PILLAR_ICONS[i] ?? Check;
             return (
               <li key={pillar.title} className={`${cardClass} p-5`}>
                 <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-300 flex items-center justify-center mb-3">
@@ -168,7 +167,7 @@ const VoxPage: React.FC = () => {
         <h2 className={h2Class}>{vox.sectionFeatures}</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {vox.features.map((feature, i) => {
-            const Icon = FEATURE_ICONS[i] ?? Sparkles;
+            const Icon = FEATURE_ICONS[i] ?? Check;
             return (
               <div key={feature.title} className={`${cardClass} p-5`}>
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">

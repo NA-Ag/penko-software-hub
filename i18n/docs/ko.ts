@@ -15,6 +15,10 @@ export const docs: Docs = {
       title: '유료 앱 | Penko Software',
       description: 'Penko Plaza의 무료 오픈 소스 앱을 지원하는 Penko Software의 유료 앱입니다. 첫 번째 앱은 Penko Vox: Japanese입니다.',
     },
+    volunteer: {
+      title: '자원봉사 테스트 | Penko Software',
+      description: '새로운 Penko 앱을 완성 전에 무료로 써 보고, 잘 되는 점과 안 되는 점을 알려 주며 더 좋게 만드는 데 도와주세요.',
+    },
     vox: {
       title: 'Penko Vox: Japanese | 오프라인 AI 일본어 몰입 학습',
       description: '대화로 배우는 일본어. Penko Vox: Japanese는 JLPT N5–N1에 걸친 38개 대화 시나리오, 음성 통화, Kotoba Islands RPG를 갖춘 비공개 오프라인 AI 튜터입니다. 현재 Steam 앞서 해보기 중.',
@@ -66,6 +70,28 @@ export const docs: Docs = {
       'Penko Plaza 앱은 GPL-3.0 라이선스의 무료 오픈소스이며 앞으로도 그렇게 유지됩니다. 앱을 만들고 유지하려면 시간이 필요하기 때문에, 소수의 특화된 유료 앱을 만들어 그 비용을 마련합니다.',
       '유료 앱은 비공개 소스이며 Steam 같은 스토어를 통해 판매됩니다. 같은 가치를 따릅니다. 사용자의 기기에서 실행되고, 오프라인으로 작동하며, 개인 데이터를 수집하지 않습니다.',
     ],
+  },
+
+  volunteer: {
+    title: '자원봉사 테스트',
+    intro: '완성되기 전의 Penko 앱을 무료로 써 보고, 잘 되는 점과 안 되는 점을 알려 주세요. 모든 의견이 이 앱과 앞으로 나올 Penko 앱을 더 좋게 만듭니다.',
+    howTitle: '참여 방법',
+    how: [
+      '아래에서 앱을 골라 여세요. 대부분 설치 없이 브라우저에서 바로 실행되며, 휴대폰(아이폰 포함), 태블릿, 컴퓨터에서 쓸 수 있습니다.',
+      '평소처럼 써 보세요. 수업, 버튼, 무엇이든 괜찮습니다. 테스트에 틀린 방법은 없습니다.',
+      '고장 난 곳, 헷갈리는 곳, 빠진 기능을 찾으셨나요? 앱 설정의 "Write to us"로 알려 주세요.',
+    ],
+    nowTitle: '지금 테스트 중',
+    freeBadge: '무료 · 오픈 소스',
+    cuentasDesc: '펭귄 Penko와 함께하는 수학과 생활 속 돈 관리: 세로셈, 구구단, 예산, 대출과 저축을 한 단계씩. 멕시코의 학생과 성인을 위해 만들었으며 스페인어와 영어를 지원합니다.',
+    cuentasOpen: '브라우저에서 열기',
+    cuentasNote: '계정도, 설치도 필요 없습니다. 진행 상황은 내 브라우저에만 저장됩니다.',
+    feedbackTitle: '찾은 내용을 알려 주세요',
+    feedbackBody: '앱에서 설정(Settings)을 열고 "Write to us"를 누르세요. 종류를 고르고, 무슨 일이 있었는지(어느 화면에서, 바로 전에 무엇을 했는지) 적어서 보내 주세요. 우리에게 바로 전달되며 1분도 걸리지 않습니다.',
+    privacyTitle: '개인정보',
+    privacyBody: '테스트 앱도 우리가 만드는 모든 것과 같은 규칙을 따릅니다. 계정 없음, 추적 없음, 광고 없음. 우리는 여러분이 보내기로 한 내용만 봅니다.',
+    moreTitle: '곧 테스트할 앱이 더 생깁니다',
+    moreBody: '새 Penko 앱은 Penko Plaza에 오기 전에 여기서 먼저 테스트를 엽니다. 다시 들러 주시거나 GitHub에서 Penko Software를 팔로우해 주세요.',
   },
 
   vox: {
