@@ -14,34 +14,33 @@ const UPDATES: { text: keyof Translation; Icon: LucideIcon; href?: string }[] = 
   { text: 'newsUpdate4', Icon: Music, href: liveUrl('penko-tune') },
 ];
 
-const cardClass = 'flex flex-col gap-3 p-5 rounded-2xl bg-white dark:bg-[#0f1219] border border-slate-200 dark:border-slate-800 shadow-sm';
+const cardClass = 'flex flex-col gap-3 py-4 border-t border-slate-300 dark:border-slate-700';
 
-// Sits directly under the hero; its background continues the hero's mountain silhouette
 const WhatsNew: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <section aria-labelledby="whats-new-title" className="bg-slate-100 dark:bg-[#111827] pb-16 pt-4 transition-colors">
+    <section aria-labelledby="whats-new-title" className="bg-slate-100 dark:bg-[#111827] py-12 transition-colors">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <h2 id="whats-new-title" className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-5">
+        <h2 id="whats-new-title" className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-7">
           {t.whatsNewTitle}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-7">
           {/* Featured: Penko Vox: Japanese, our paid app that funds the free ones */}
           <a
             href={sitePath('vox/')}
-            className="group md:col-span-3 lg:col-span-2 flex flex-col sm:flex-row gap-4 p-4 rounded-2xl bg-gradient-to-br from-[#0c0a12] via-[#1c1328] to-[#3c1a3b] border border-white/10 shadow-lg hover:shadow-xl transition-shadow"
+            className="group md:col-span-3 lg:col-span-2 flex flex-col sm:flex-row gap-4 p-4 rounded-md bg-gradient-to-br from-[#0c0a12] via-[#1c1328] to-[#3c1a3b] border border-white/10 hover:brightness-110 transition"
           >
             <img
               src={voxCapsuleUrl}
               alt=""
               width={1232}
               height={706}
-              className="w-full sm:w-44 h-auto self-center rounded-xl ring-1 ring-white/10"
+              className="w-full sm:w-2/5 h-auto self-center rounded-md ring-1 ring-white/10"
             />
             <div className="flex flex-col justify-center gap-2 min-w-0">
-              <span className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
                 {t.earlyAccessBadge}
               </span>
               <p className="text-sm font-semibold text-white leading-snug">{t.newsUpdate1}</p>
@@ -56,7 +55,7 @@ const WhatsNew: React.FC = () => {
             const body = (
               <>
                 <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <div className="h-7 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                     <Icon size={18} />
                   </div>
                   {href && <ArrowUpRight size={16} className="text-slate-400 group-hover:text-amber-500 transition-colors" />}

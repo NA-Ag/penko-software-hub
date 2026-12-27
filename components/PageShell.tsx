@@ -6,14 +6,13 @@ import { useApp } from '../AppContext';
 interface PageShellProps {
   area: SiteArea;
   brand: React.ReactNode;
-  byline?: string;
   brandHref: string;
   links: NavLink[];
   children: React.ReactNode;
 }
 
 // Shared frame for every page on the site: skip link, navbar, content, studio footer
-const PageShell: React.FC<PageShellProps> = ({ area, brand, byline, brandHref, links, children }) => {
+const PageShell: React.FC<PageShellProps> = ({ area, brand, brandHref, links, children }) => {
   const { t } = useApp();
 
   return (
@@ -25,7 +24,7 @@ const PageShell: React.FC<PageShellProps> = ({ area, brand, byline, brandHref, l
       >
         {t.skipToContent}
       </a>
-      <Navbar area={area} brand={brand} byline={byline} brandHref={brandHref} links={links} />
+      <Navbar area={area} brand={brand} brandHref={brandHref} links={links} />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         {children}
       </main>
@@ -33,11 +32,5 @@ const PageShell: React.FC<PageShellProps> = ({ area, brand, byline, brandHref, l
     </div>
   );
 };
-
-export const PlazaBrand: React.FC = () => (
-  <>
-    Penko <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500 dark:from-amber-400 dark:to-orange-400 font-extrabold">Plaza</span>
-  </>
-);
 
 export default PageShell;

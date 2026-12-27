@@ -1,254 +1,100 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Github } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Check, Github } from 'lucide-react';
 import { PRODUCTS } from '../constants';
-import { Product, ProductCategory } from '../types';
+import { ProductCategory, type Product } from '../types';
 import { useApp } from '../AppContext';
-import { Translation } from '../i18n';
 import { PenkoIcon } from './PenkoIcon';
-import { getProductIcon } from './productIcons';
 import { getAppCostume, getDescriptionKey } from './productMeta';
-import { CATEGORY_COLORS, CATEGORY_COSTUMES, CATEGORY_LABEL_KEYS } from './categoryStyles';
+import { CATEGORY_COLORS, CATEGORY_LABEL_KEYS } from './categoryStyles';
+import { usePenkoPose } from '../hooks/usePenkoPose';
 
-type Status = NonNullable<Product['status']>;
+const statusLabel = {rc:'statusRC', live:'statusLive', beta:'statusBeta', alpha:'statusAlpha', 'coming-soon':'statusComingSoon'} as const;
+const featured = 'penko-writer';
+const shipped = PRODUCTS.filter(p => p.status !== 'coming-soon');
+const families = Object.values(ProductCategory).map(category => ({
+  category,
+  apps: shipped.filter(p => p.category === category).sort((a,b) =>
+    Number(b.id === featured) - Number(a.id === featured) || Number(!!b.isNew) - Number(!!a.isNew)),
+})).filter(group => group.apps.length);
 
-// Explore shows what you can use today; unreleased apps live in the Roadmap section
-const SHIPPED = PRODUCTS.filter(p => p.status !== 'coming-soon');
-const CATEGORIES = Object.values(ProductCategory).filter(c => SHIPPED.some(p => p.category === c));
-
-const STATUS_PRIORITY: Record<Status, number> = { live: 4, beta: 3, alpha: 2, 'coming-soon': 1 };
-
-const STATUS_BADGES: Record<Status, { color: string; label: keyof Translation }> = {
-  live: { color: 'bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800', label: 'statusLive' },
-  alpha: { color: 'bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800', label: 'statusAlpha' },
-  beta: { color: 'bg-purple-100 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800', label: 'statusBeta' },
-  'coming-soon': { color: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700', label: 'statusComingSoon' },
-};
-
-// Newest first, then by status (Live > Beta > Alpha > Coming Soon), then by version
-const sortProducts = (products: Product[]) =>
-  [...products].sort((a, b) => {
-    if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
-    const statusDiff = (STATUS_PRIORITY[b.status!] ?? 0) - (STATUS_PRIORITY[a.status!] ?? 0);
-    if (statusDiff !== 0) return statusDiff;
-    return (b.version || '').localeCompare(a.version || '', undefined, { numeric: true, sensitivity: 'base' });
-  });
-
-const PRODUCTS_BY_CATEGORY = new Map<ProductCategory, Product[]>(
-  CATEGORIES.map(cat => [cat, sortProducts(SHIPPED.filter(p => p.category === cat))])
-);
-
-const ProductGrid: React.FC = () => {
-  const { t, tFeature } = useApp();
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>(ProductCategory.LANGUAGE);
-  const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(
-    () => PRODUCTS_BY_CATEGORY.get(ProductCategory.LANGUAGE)?.[0]
-  );
-  const [hoveredCategory, setHoveredCategory] = useState<ProductCategory | null>(null);
-  const [clickedCategory, setClickedCategory] = useState<ProductCategory | null>(null);
-  const jumpTimer = useRef<number | undefined>(undefined);
-  const detailsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => () => window.clearTimeout(jumpTimer.current), []);
-
-  const filteredProducts = useMemo(() => PRODUCTS_BY_CATEGORY.get(activeCategory) ?? [], [activeCategory]);
-
-  const selectCategory = (cat: ProductCategory) => {
-    setActiveCategory(cat);
-    setSelectedProduct(PRODUCTS_BY_CATEGORY.get(cat)?.[0]);
-
-    // Trigger jump animation
-    setClickedCategory(cat);
-    window.clearTimeout(jumpTimer.current);
-    jumpTimer.current = window.setTimeout(() => setClickedCategory(null), 600);
-  };
-
-  // On narrow screens the details sit below the app list, so bring them into view on tap;
-  // otherwise tapping an app looks like it did nothing
-  const selectProduct = (p: Product) => {
-    setSelectedProduct(p);
-    if (window.matchMedia('(min-width: 1024px)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-reduce-motion');
-    requestAnimationFrame(() => detailsRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }));
-  };
-
-  const statusBadge = selectedProduct?.status && STATUS_BADGES[selectedProduct.status];
-  const activeColor = CATEGORY_COLORS[activeCategory];
-
+function Family({group, selected, select}: {
+  group: typeof families[number]; selected: boolean; select: (p:Product) => void;
+}) {
+  const {t} = useApp();
+  const {pose,handlers} = usePenkoPose();
+  const {category,apps} = group;
+  const color = CATEGORY_COLORS[category];
   return (
-    <section id="products" className="py-16 px-4 md:px-12 lg:px-16 max-w-none mx-auto w-full">
-      <div className="text-center mb-10">
-        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight transition-colors">
-          {t.exploreAppsTitle}
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto transition-colors">
-          {t.exploreAppsSubtitle}
-        </p>
+    <button type="button" aria-pressed={selected} aria-controls="app-details"
+      {...handlers} onClick={() => {handlers.onClick(); select(apps[0]);}}
+      className="family-choice group">
+      {selected && <span className={`absolute inset-0 -z-10 ${color.bgLight}`} />}
+      <span className={`absolute inset-x-0 top-0 h-1 ${selected ? color.bar : color.barHover}`} />
+      <PenkoIcon type={getAppCostume(apps[0].id)} pose={pose} size={48} className="shrink-0"/>
+      <span className="min-w-0">
+        <span className={`block font-bold ${selected ? color.text : ''}`}>{t[CATEGORY_LABEL_KEYS[category]]}</span>
+        <span className="mt-1 block text-xs text-slate-600 dark:text-slate-300">
+          {apps.slice(0,3).map(p => p.name.replace(/^Penko /,'')).join(' · ')}
+          {apps.length>3 && ' +'+(apps.length-3)}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+export default function ProductGrid() {
+  const {t,tFeature} = useApp();
+  const [app,select] = useState(() => shipped.find(p=>p.id===featured) ?? families[0].apps[0]);
+  const group = families.find(f=>f.category===app.category)!;
+  const color = CATEGORY_COLORS[app.category];
+  return (
+    <section id="products" className="max-w-7xl mx-auto px-4 md:px-8 py-12 lg:py-16 text-slate-900 dark:text-white">
+      <div className="flex flex-wrap items-end gap-x-10 gap-y-3 mb-7">
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">{t.exploreAppsTitle}</h2>
+        <p className="max-w-xl text-slate-600 dark:text-slate-400">{t.exploreAppsSubtitle}</p>
+        <p className="w-full text-sm leading-relaxed text-slate-600 dark:text-slate-300">{t.platformPlan}</p>
       </div>
-
-      {/* Main Console Box */}
-      <div className="w-full bg-white dark:bg-[#0f1219]/90 rounded-3xl overflow-hidden border border-slate-200 dark:border-amber-500/20 shadow-xl backdrop-blur-sm transition-all">
-
-        {/* Category blades: a readable row across the top, each with its costumed Penko */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/30">
-          {CATEGORIES.map((cat, idx) => {
-            const isActive = activeCategory === cat;
-            const catColor = CATEGORY_COLORS[cat];
-            const count = PRODUCTS_BY_CATEGORY.get(cat)?.length ?? 0;
-
-            let pose: 'idle' | 'walk' | 'jump' | 'talk' = isActive ? 'talk' : 'idle';
-            if (clickedCategory === cat) pose = 'jump';
-            else if (hoveredCategory === cat) pose = 'walk';
-
-            return (
-              <button
-                key={cat}
-                aria-pressed={isActive}
-                onMouseEnter={() => setHoveredCategory(cat)}
-                onMouseLeave={() => setHoveredCategory(null)}
-                onClick={() => selectCategory(cat)}
-                className={`group relative flex items-center gap-3 px-3 sm:px-4 py-4 text-left transition-colors duration-300 border-slate-200 dark:border-slate-800 border-b last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0
-                  ${isActive ? catColor.bgLight : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/30'}`}
-              >
-                {/* Accent bar in category color */}
-                <span className={`absolute inset-x-0 top-0 h-1 transition-colors duration-300 ${isActive ? catColor.bar : `bg-transparent ${catColor.barHover}`}`} />
-
-                <div className={`w-12 h-12 flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 border shadow-sm p-1 shrink-0 transition-all duration-300 group-hover:scale-105 ${isActive ? catColor.border : 'border-slate-200 dark:border-slate-700'}`}>
-                  <PenkoIcon type={CATEGORY_COSTUMES[cat]} size={40} pose={pose} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <span aria-hidden="true" className="block text-xs font-mono font-bold text-slate-500 dark:text-slate-400">0{idx + 1}</span>
-                  <span className={`block text-sm font-bold leading-tight transition-colors ${isActive ? catColor.text : 'text-slate-700 dark:text-slate-300'}`}>
-                    {t[CATEGORY_LABEL_KEYS[cat]]}
-                  </span>
-                </div>
-
-                <span className={`hidden sm:inline text-[11px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ${isActive ? catColor.chip : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Content Area: list of apps + app details */}
-        <div className="flex flex-col lg:flex-row lg:min-h-[440px]">
-
-          <div className="w-full lg:w-80 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-4 lg:overflow-y-auto flex flex-col gap-2 shrink-0 bg-slate-50/30 dark:bg-slate-900/10">
-            {filteredProducts.map(p => {
-              const isSelected = selectedProduct?.id === p.id;
-              const Icon = getProductIcon(p.iconName);
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => selectProduct(p)}
-                  aria-pressed={isSelected}
-                  className={`w-full text-left p-3.5 flex gap-3.5 items-center rounded-2xl transition-all duration-300 border
-                    ${isSelected ? activeColor.soft : 'hover:bg-slate-100/60 dark:hover:bg-slate-800/30 border-transparent'}`}
-                >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shrink-0
-                    ${isSelected ? activeColor.chip : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
-                    <Icon size={20} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex justify-between items-center mb-0.5">
-                      <span className="text-sm font-semibold truncate text-slate-800 dark:text-white">{p.name}</span>
-                      {p.isNew && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0">
-                          <span className="sr-only">{t.badgeNew}</span>
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400 font-mono tracking-wider truncate">
-                      {p.status && t[STATUS_BADGES[p.status].label]} {p.version && `• ${p.version}`}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Details Pane */}
-          <div ref={detailsRef} className="flex-1 p-6 md:p-8 scroll-mt-20 overflow-y-auto flex flex-col justify-between bg-slate-50/10 dark:bg-slate-900/5">
-            {selectedProduct && (
-              <div key={selectedProduct.id} className="flex-1 flex flex-col justify-between h-full animate-[fadeIn_0.3s_ease-out]">
-                <div>
-                  <div className="flex justify-between items-start gap-4 mb-5">
-                    <div className="flex items-center gap-4">
-                      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center border p-1.5 ${activeColor.soft}`}>
-                        <PenkoIcon type={getAppCostume(selectedProduct.id)} size={56} pose="idle" />
-                      </div>
-                      <div>
-                        <span className={`text-xs uppercase font-bold tracking-widest font-mono ${activeColor.text}`}>
-                          {t[CATEGORY_LABEL_KEYS[selectedProduct.category]]}
-                        </span>
-                        <h3 className="text-2xl font-bold text-slate-800 dark:text-white">{selectedProduct.name}</h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">{selectedProduct.version || 'v0.1.0'}</p>
-                      </div>
-                    </div>
-                    {statusBadge && (
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full border uppercase tracking-wider ${statusBadge.color}`}>
-                        {t[statusBadge.label]}
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
-                    {t[getDescriptionKey(selectedProduct.id)] || selectedProduct.description}
-                  </p>
-
-                  <div className="mb-8">
-                    <h5 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">{t.productKeyFeatures}</h5>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {selectedProduct.features.map(feature => (
-                        <div key={feature} className="flex items-center text-xs text-slate-600 dark:text-slate-400 transition-colors">
-                          <CheckCircle2 size={14} className="text-green-500 dark:text-green-400 mr-2 shrink-0" />
-                          <span>{tFeature(feature)}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Launch / Code actions */}
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800/50 flex flex-col sm:flex-row gap-3">
-                  {selectedProduct.repoUrl && (
-                    <a
-                      href={selectedProduct.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
-                    >
-                      <Github size={16} />
-                      {t.projectButtonCode}
-                    </a>
-                  )}
-                  {selectedProduct.liveUrl ? (
-                    <a
-                      href={selectedProduct.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-red-500 to-amber-500 text-white text-sm font-semibold hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all text-center shadow-md shadow-amber-600/10"
-                    >
-                      {t.projectButtonLaunch}
-                    </a>
-                  ) : (
-                    <button
-                      disabled
-                      className="flex-1 py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 text-sm font-semibold cursor-not-allowed transition-colors"
-                    >
-                      {t.projectButtonComingSoon}
-                    </button>
-                  )}
-                </div>
+      <div className="family-index">
+        {families.map(f=><Family key={f.category} group={f} selected={app.category===f.category} select={select}/>)}
+      </div>
+      <div id="app-details" className="border-b border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f131f]">
+        {group.apps.length>1 && <div className="flex flex-wrap gap-x-6 px-4 sm:px-8 border-b border-slate-200 dark:border-slate-800">
+          {group.apps.map(p=><button type="button" key={p.id} onClick={()=>select(p)} aria-pressed={app===p}
+            className={`py-3 text-sm font-semibold border-b-2 ${app===p?'border-current '+color.text:'border-transparent hover:underline'}`}>{p.name}</button>)}
+        </div>}
+        <article aria-labelledby="app-title" className="grid lg:grid-cols-[1.6fr_1fr] gap-7 lg:gap-12 p-5 sm:p-8 lg:p-10">
+          <div>
+            <div className="flex items-center gap-4 mb-5">
+              <div className={`app-portrait ${color.bgLight}`}>
+                <PenkoIcon type={getAppCostume(app.id)} size={96} className="w-full h-auto relative"/>
               </div>
-            )}
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-3 text-xs font-bold tracking-widest uppercase">
+                  {app.status && <span className={color.text}>{t[statusLabel[app.status]]}</span>}
+                  {app.version && <span className="font-mono text-slate-500 dark:text-slate-400">{app.version}</span>}
+                  {app.isNew && <span>{t.badgeNew}</span>}
+                </div>
+                <h3 id="app-title" className="text-2xl sm:text-4xl font-bold tracking-tight mt-1 [overflow-wrap:anywhere]">{app.name}</h3>
+              </div>
+            </div>
+            <p className="leading-relaxed text-slate-600 dark:text-slate-300 max-w-prose">{t[getDescriptionKey(app.id)] || app.description}</p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 items-center">
+              {app.liveUrl ? <a className="launch-link" href={app.liveUrl} target="_blank" rel="noreferrer">
+                {t.projectButtonLaunch}<ArrowUpRight size={17}/>
+              </a> : <span>{t.projectButtonComingSoon}</span>}
+              {app.repoUrl && <a href={app.repoUrl} target="_blank" rel="noreferrer" className="inline-flex gap-2 items-center py-3 text-sm font-semibold underline-offset-4 hover:underline">
+                <Github size={16}/>{t.projectButtonCode}
+              </a>}
+            </div>
           </div>
-        </div>
-
+          <div>
+            <h4 className="text-xs font-bold tracking-widest uppercase mb-3 text-slate-600 dark:text-slate-400">{t.productKeyFeatures}</h4>
+            <ul>{app.features.map(feature=><li key={feature} className="flex items-center gap-3 text-sm py-2.5 border-t border-slate-200 dark:border-slate-800">
+              <Check size={16} className={`shrink-0 ${color.text}`}/>{tFeature(feature)}
+            </li>)}</ul>
+          </div>
+        </article>
       </div>
     </section>
   );
-};
-
-export default ProductGrid;
+}

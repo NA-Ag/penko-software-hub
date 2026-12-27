@@ -12,7 +12,6 @@ export interface LocaleModule {
 export interface Translation {
   // Navbar
   navProjects: string;
-  navSupport: string;
   navSections: string; // accessible name of the Penko Plaza / Paid apps switch
   navBreadcrumb: string; // accessible name of the breadcrumb trail
   navGitHub: string;
@@ -23,7 +22,6 @@ export interface Translation {
   heroTitle2: string;
   heroDescription: string;
   heroButtonProjects: string;
-  heroButtonSupport: string;
 
   // Widget Demos
   widgetTitle: string;
@@ -48,8 +46,10 @@ export interface Translation {
   projectButtonComingSoon: string;
 
   // Categories
+  browseMedia: string;
+  categoryStudy: string;
   categoryOffice: string;
-  categoryLanguage: string;
+  categoryGames: string;
   categoryMusic: string;
   categoryCreative: string;
   categoryEnterprise: string;
@@ -62,13 +62,16 @@ export interface Translation {
   descPenkoTune: string;
   descPenkoTyping: string;
   descPenkoReader: string;
+  descPenkoJunior: string;
   descPenkoSoroban: string;
   descPenkoCalc: string;
-  descPenkoNote: string;
-  descPenkoSlide: string;
+  descPenkoThought: string;
+  descPenkoShow: string;
   descPenkoAccess: string;
   descPenkoInsight: string;
   descPenkoPublish: string;
+  descPenkoForms: string;
+  descPenkoPaint: string;
   descPenkoPdf: string;
   descPenkoVector: string;
   descPenkoImage: string;
@@ -80,9 +83,6 @@ export interface Translation {
   descPenkoPrivate: string;
   descPenkoGlow: string;
 
-  // Donations
-  donationsTagline: string;
-  donationsTitle: string;
   voxJapaneseTitle: string;
   voxJapaneseDesc: string;
   voxJapaneseFeature1: string;
@@ -111,6 +111,8 @@ export interface Translation {
 
   // Status badges
   statusLive: string;
+  platformPlan: string;
+  statusRC: string;
   statusAlpha: string;
   statusBeta: string;
   statusComingSoon: string;
@@ -130,12 +132,8 @@ export interface Translation {
   productKeyFeatures: string;
   privacyOpenSource: string;
   earlyAccessBadge: string;
-  supportOtherTitle: string;
-  supportStarTitle: string;
-  supportStarDesc: string;
   supportIssuesTitle: string;
-  supportIssuesDesc: string;
-  supportPurchaseNote: string;
+  voxDemo: string;
   voxUpdateTitle: string;
   voxUpdate1: string;
   voxUpdate2: string;
@@ -171,17 +169,11 @@ export interface Translation {
   privacyPolicyLink: string;
   footerByline: string;
   footerContact: string;
-  schoolsTitle: string;
-  schoolsBody: string;
-  schoolsCta: string;
 
   // Studio structure: free Plaza apps funded by paid apps
   navPaidApps: string;
   navVolunteer: string; // third section of the site switch: apps to test for free
   studioLine: string;
-  fundingTitle: string;
-  fundingBody: string;
-  fundingCta: string;
 
   // Reading options menu
   readingOptions: string;

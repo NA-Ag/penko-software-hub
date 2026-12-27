@@ -96,14 +96,14 @@ const SandboxWidget: React.FC = () => {
   };
 
   return (
-    <div className="relative rounded-3xl bg-gradient-to-br from-red-500 via-[#ef4444] to-[#ff8c00] p-0.5 shadow-2xl animate-[fadeIn_0.5s_ease-out]">
-      <div className="rounded-3xl bg-white dark:bg-[#0f1219] p-6 transition-colors">
+    <div className="relative border-y border-slate-300 dark:border-slate-700 animate-[fadeIn_0.5s_ease-out]">
+      <div className="py-5 transition-colors">
 
         {/* Station Logo & Tab Navigation */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+        <div className="flex flex-col items-stretch gap-4 mb-0">
           <div className="flex items-center gap-3">
             <div
-              className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700 p-1 shadow-md cursor-pointer group/logo"
+              className="w-12 h-12 flex items-center justify-center cursor-pointer group/logo"
               {...handlers}
             >
               <div className="transition-transform duration-300 group-hover/logo:scale-105">
@@ -116,13 +116,13 @@ const SandboxWidget: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800/50 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="flex flex-wrap gap-3">
             {TABS.map(({ id, label }) => (
               <button
                 key={id}
                 aria-pressed={tab === id}
                 onClick={() => selectTab(id)}
-                className={`px-2.5 py-1.5 text-[11px] font-semibold rounded-lg transition-all ${tab === id ? 'bg-white dark:bg-[#1c1d24] text-red-500 dark:text-amber-400 shadow-sm' : 'text-slate-500 hover:text-slate-600'}`}
+                className={`px-1 py-2 text-sm font-semibold border-b-2 transition-all ${tab === id ? 'border-red-600 dark:border-amber-400 text-red-700 dark:text-amber-400' : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-red-700'}`}
               >
                 {t[label]}
               </button>
@@ -131,7 +131,7 @@ const SandboxWidget: React.FC = () => {
         </div>
 
         {/* Sandbox Content Screen */}
-        <div className="min-h-[190px] bg-slate-50 dark:bg-[#161a24] rounded-2xl border border-slate-200 dark:border-slate-800/80 p-4 transition-colors flex flex-col justify-between">
+        <div className="min-h-[190px] bg-slate-50 dark:bg-[#161a24] border-t border-slate-200 dark:border-slate-700 p-4 transition-colors flex flex-col justify-between">
           {tab === 'note' && (
             <textarea
               value={noteText}

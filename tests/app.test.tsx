@@ -31,28 +31,26 @@ describe('Penko Plaza page', () => {
   it('renders every section', () => {
     renderApp();
     expect(screen.getByRole('heading', { level: 1 })).toBeTruthy();
-    for (const id of ['products', 'roadmap', 'donate', 'privacy']) {
+    for (const id of ['products', 'privacy']) {
       expect(document.getElementById(id), id).toBeTruthy();
     }
     expect(screen.getByText("What's new")).toBeTruthy();
   });
 
-  it('Explore lists only shipped apps; unreleased apps appear on the roadmap', () => {
+  it('omits an empty roadmap and unreleased products', () => {
     renderApp();
-    const explore = document.getElementById('products')!;
-    const roadmap = document.getElementById('roadmap')!;
-    expect(within(explore).queryByText('Penko Calc')).toBeNull();
-    expect(within(roadmap).getByText('Penko Calc')).toBeTruthy();
-    expect(within(explore).getAllByText('Penko Reader').length).toBeGreaterThan(0);
+    expect(document.getElementById('roadmap')).toBeNull();
+    expect(document.querySelector('a[href$="#roadmap"]')).toBeNull();
+    expect(screen.queryByText('Penko ERP')).toBeNull();
   });
 
-  it('roadmap shows only the next-up apps', () => {
+  it.each(['Calc','Show','Paint','Thought','PDF','Forms'])('opens Penko %s under Office', async name=>{
+    const user=userEvent.setup();
     renderApp();
-    const roadmap = document.getElementById('roadmap')!;
-    for (const name of ['Penko Calc', 'Penko Note', 'Penko Slide']) {
-      expect(within(roadmap).getByText(name)).toBeTruthy();
-    }
-    expect(within(roadmap).queryByText('Penko ERP')).toBeNull();
+    const directory=within(document.getElementById('products')!);
+    await user.click(directory.getByRole('button',{name:'Penko '+name}));
+    expect(directory.getByRole('heading',{name:'Penko '+name})).toBeTruthy();
+    expect(directory.getByRole('link').getAttribute('href')).toBe('https://'+name.toLowerCase()+'.penkosoftware.org/');
   });
 
   it('footer links to the Plaza privacy policy and to the paid apps', () => {
@@ -63,31 +61,64 @@ describe('Penko Plaza page', () => {
     expect(within(footer).getByRole('link', { name: 'Paid apps' }).getAttribute('href')).toBe('./products/');
   });
 
-  it('navbar has the Support link and marks Penko Plaza as the current section', () => {
+  it('navbar marks Penko Plaza as the current section', () => {
     renderApp();
     const header = document.querySelector<HTMLElement>('.site-header')!;
-    expect(within(header).getAllByRole('link', { name: 'Support Penko' })[0].getAttribute('href')).toBe('#donate');
+    expect(header.querySelector('a[href*=donate]')).toBeNull();
     const sections = within(header).getAllByRole('navigation', { name: 'Site sections' })[0];
     expect(within(sections).getByRole('link', { name: 'Penko Plaza' }).getAttribute('aria-current')).toBe('page');
     expect(within(sections).getByRole('link', { name: 'Paid apps' }).getAttribute('href')).toBe('./products/');
   });
 
-  it('the home page keeps Penko Vox to a short funding card', () => {
+  it('removes fundraising links and keeps issue reporting available', () => {
     renderApp();
-    const support = document.getElementById('donate')!;
-    expect(within(support).getByRole('link', { name: /See our paid apps/ }).getAttribute('href')).toBe('./products/');
-    expect(within(support).queryByText(/System requirements/)).toBeNull();
-    expect(document.body.textContent).not.toMatch(/one developer|single developer/i);
+    expect(document.getElementById('donate')).toBeNull();
+    expect(document.querySelector('a[href*="itch.io"]')).toBeNull();
+    expect(screen.getByRole('link',{name:'Report bugs & ideas'}).getAttribute('href')).toMatch(/issues$/);
   });
 
   it('switching category selects that category’s first app', async () => {
     const user = userEvent.setup();
     renderApp();
     const explore = document.getElementById('products')!;
-    await user.click(within(explore).getByRole('button', { name: /Music Platform/ }));
-    expect(within(explore).getByRole('heading', { level: 3, name: 'Penko Tune' })).toBeTruthy();
+    await user.click(within(explore).getByRole('button', { name: /Learning games/ }));
+    expect(within(explore).getByRole('heading', { level: 3, name: 'Penko Adventure' })).toBeTruthy();
     await user.click(within(explore).getByRole('button', { name: /Office Suite/ }));
     expect(within(explore).getByRole('heading', { level: 3, name: 'Penko Writer' })).toBeTruthy();
+  });
+
+  it.each([
+    ['Reading & maths', 'Penko Reader', 'Penko Soroban'],
+    ['Learning games', 'Penko Adventure', 'Penko Typing'],
+  ])('lists both apps under %s', async (category, first, second) => {
+    const user = userEvent.setup();
+    renderApp();
+    const directory = within(document.getElementById('products')!);
+    await user.click(directory.getByRole('button', { name: new RegExp(category) }));
+    for (const name of [first, second]) {
+      expect(directory.getByRole('button', { name: new RegExp(name) })).toBeTruthy();
+    }
+  });
+
+  it('opens Jr from Learning games with its own reading and creation tools', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const directory = within(document.getElementById('products')!);
+    await user.click(directory.getByRole('button', { name: /Learning games/ }));
+    await user.click(directory.getByRole('button', { name: 'Penko Jr' }));
+    expect(directory.getByRole('heading', { name: 'Penko Jr' })).toBeTruthy();
+    expect(directory.getByText('Story creator')).toBeTruthy();
+    expect(directory.getByRole('link').getAttribute('href')).toBe('https://jr.penkosoftware.org/');
+  });
+
+  it('features Writer, keeps roadmap apps out of the directory and opens Tune under Music', async()=>{
+    const user=userEvent.setup();
+    renderApp();
+    const directory=within(document.getElementById('products')!);
+    expect(directory.getByRole('heading',{name:'Penko Writer'})).toBeTruthy();
+    expect(directory.queryByText(/Penko Note|Penko Slide/)).toBeNull();
+    await user.click(directory.getByRole('button',{name:/Music/}));
+    expect(directory.getByRole('heading',{name:'Penko Tune'})).toBeTruthy();
   });
 
   it('toggles dark mode and remembers it', async () => {
@@ -109,7 +140,7 @@ describe('Penko Plaza page', () => {
     await waitFor(() => expect(document.documentElement.lang).toBe('ja'));
     expect(localStorage.getItem('penko-language')).toBe('ja');
     // A feature label from the Japanese feature table is now shown
-    expect(screen.getByText('RSVP 速読')).toBeTruthy();
+    expect(screen.getByText('DOCX 読み込み/書き出し')).toBeTruthy();
   });
 
   it('sandbox tabs work: abacus counts and typing test finishes', async () => {

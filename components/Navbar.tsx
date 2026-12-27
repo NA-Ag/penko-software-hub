@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Menu, X, Moon, Sun, Languages } from 'lucide-react';
+import { Menu, X, Moon, Sun, Languages, LayoutGrid, ShoppingBag, HandHeart, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { Language, languageNames } from '../i18n';
 import { usePenkoPose } from '../hooks/usePenkoPose';
@@ -21,19 +21,16 @@ export interface NavLink {
 export type SiteArea = 'plaza' | 'paid' | 'volunteer';
 
 interface NavbarProps {
-  // Which half of the site this page belongs to; highlighted in the section switch
+  // Active site destination
   area: SiteArea;
-  // Brand shown at the left, e.g. "Penko Plaza" with a "by Penko Software" byline
   brand: React.ReactNode;
-  byline?: string;
   brandHref: string;
   links: NavLink[];
 }
 
 const linkProps = (link: NavLink) => (link.external ? { target: '_blank', rel: 'noreferrer' } : {});
 
-// "Penko Plaza | Paid apps" switch, shown on every page so moving between the free and
-// paid halves of the site always happens from the same place
+const destinations = {plaza: LayoutGrid, paid: ShoppingBag, volunteer: HandHeart};
 const SectionSwitch: React.FC<{ area: SiteArea; className?: string; onNavigate?: () => void }> = ({ area, className = '', onNavigate }) => {
   const { t } = useApp();
   const sections: { id: SiteArea; href: string; label: string }[] = [
@@ -42,21 +39,18 @@ const SectionSwitch: React.FC<{ area: SiteArea; className?: string; onNavigate?:
     { id: 'volunteer', href: sitePath('volunteer/'), label: t.navVolunteer },
   ];
   return (
-    <nav aria-label={t.navSections} className={`flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 ${className}`}>
+    <nav aria-label={t.navSections} className={`hub-destinations ${className}`}>
       {sections.map(section => {
-        const active = section.id === area;
+        const Icon = destinations[section.id];
         return (
           <a
             key={section.id}
             href={section.href}
             onClick={onNavigate}
-            aria-current={active ? 'page' : undefined}
-            className={`flex-1 text-center whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors ${
-              active
-                ? 'bg-white dark:bg-slate-950 text-red-600 dark:text-amber-400 shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            aria-current={section.id === area ? 'page' : undefined}
+            className="destination-link"
           >
+            <Icon size={17} aria-hidden="true" className="shrink-0"/>
             {section.label}
           </a>
         );
@@ -65,12 +59,22 @@ const SectionSwitch: React.FC<{ area: SiteArea; className?: string; onNavigate?:
   );
 };
 
-const Navbar: React.FC<NavbarProps> = ({ area, brand, byline, brandHref, links }) => {
+const Navbar: React.FC<NavbarProps> = ({ area, brand, brandHref, links }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
   const [langOpen, setLangOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement>(null);
   const { language, setLanguage, isDarkMode, toggleDarkMode, t } = useApp();
   const { pose, handlers } = usePenkoPose();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const close = (e: KeyboardEvent) => {
+      if(e.key==='Escape'){setIsOpen(false);mobileTrigger.current?.focus();}
+    };
+    document.addEventListener('keydown',close);
+    return ()=>document.removeEventListener('keydown',close);
+  },[isOpen]);
 
   // Close the language menu on outside click or Escape
   useEffect(() => {
@@ -92,26 +96,21 @@ const Navbar: React.FC<NavbarProps> = ({ area, brand, byline, brandHref, links }
   const themeIcon = isDarkMode ? <Sun size={18} /> : <Moon size={18} />;
 
   return (
-    <nav className="site-header sticky top-0 z-40 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <a href={brandHref} className="flex items-center gap-2.5 cursor-pointer group rounded-xl" {...handlers}>
-            <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700 p-0.5 shadow-sm transition-all duration-300 group-hover:scale-105">
+    <header className="site-header sticky top-0 z-40 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 transition-colors">
+      <div className="site-masthead max-w-7xl mx-auto px-4 md:px-8">
+        <div className="flex min-h-16 items-center justify-between gap-2">
+          <a href={brandHref} className="flex items-center gap-2 min-w-0 group" {...handlers}>
+            <div className="w-10 h-10 shrink-0 flex items-center justify-center p-0.5 transition-all duration-300 group-hover:scale-105">
               <PenkoIcon type="default" size={40} pose={pose} />
             </div>
             <span className="flex flex-col leading-tight">
-              <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white">{brand}</span>
-              {byline && <span className="hidden sm:block text-xs font-medium text-slate-500 dark:text-slate-400">{byline}</span>}
+              <span className="font-bold text-base sm:text-xl tracking-tight text-slate-900 dark:text-white">{brand}</span>
             </span>
           </a>
 
-          <SectionSwitch area={area} className="hidden lg:flex mx-4" />
+          <SectionSwitch area={area} className="hidden lg:flex mx-3 self-stretch" />
 
-          <div className="hidden lg:flex items-center space-x-6">
-            {links.map(link => (
-              <a key={link.href} href={link.href} {...linkProps(link)} className={navLinkClass}>{link.label}</a>
-            ))}
-
+          <div className="hidden lg:flex items-center gap-2 border-l border-slate-200 dark:border-slate-700 pl-4">
             {/* Language Selector */}
             <div className="relative" ref={langMenuRef}>
               <button
@@ -164,6 +163,7 @@ const Navbar: React.FC<NavbarProps> = ({ area, brand, byline, brandHref, links }
               {themeIcon}
             </button>
             <button
+              ref={mobileTrigger}
               onClick={() => setIsOpen(open => !open)}
               className="p-2 -mr-2 text-slate-600 dark:text-slate-300"
               aria-label={t.navMenu}
@@ -175,11 +175,20 @@ const Navbar: React.FC<NavbarProps> = ({ area, brand, byline, brandHref, links }
         </div>
       </div>
 
+      {!!links.length && <div className="hidden lg:block border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div className="max-w-7xl mx-auto px-8 flex flex-wrap gap-x-7">
+          {links.map(link=><a key={link.href} href={link.href} {...linkProps(link)}
+            className={`inline-flex items-center gap-1 py-2 ${navLinkClass} ${link.external?'ml-auto':''}`}>
+            {link.label}{link.external&&<ArrowUpRight size={14} aria-hidden="true"/>}
+          </a>)}
+        </div>
+      </div>}
+
       {/* Mobile Menu */}
       {isOpen && (
         <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
           <div className="px-4 pt-3 pb-6 space-y-2">
-            <SectionSwitch area={area} className="mb-3" onNavigate={() => setIsOpen(false)} />
+            <SectionSwitch area={area} className="flex flex-col mb-3 border-b border-slate-200 dark:border-slate-700 pb-3" onNavigate={() => setIsOpen(false)} />
             {links.map(link => (
               <a key={link.href} onClick={() => setIsOpen(false)} href={link.href} {...linkProps(link)} className={mobileLinkClass}>{link.label}</a>
             ))}
@@ -213,7 +222,7 @@ const Navbar: React.FC<NavbarProps> = ({ area, brand, byline, brandHref, links }
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 

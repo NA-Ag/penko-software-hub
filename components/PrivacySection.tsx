@@ -33,16 +33,16 @@ const PrivacySection: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <section id="privacy" className="py-24 bg-slate-50 dark:bg-[#080b10] border-t border-slate-200 dark:border-slate-900 transition-colors relative overflow-hidden">
+    <section id="privacy" className="py-14 lg:py-16 bg-slate-50 dark:bg-[#080b10] border-t border-slate-200 dark:border-slate-900 transition-colors relative overflow-hidden">
       {/* Grid background overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 items-start">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 items-start">
 
         {/* Left: the pitch, the numbers, and the proof */}
         <div className="lg:sticky lg:top-24">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center p-1.5 shrink-0">
+            <div className="w-16 h-16 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center p-1.5 shrink-0">
               <PenkoIcon type="private" size={52} pose="idle" />
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -53,7 +53,7 @@ const PrivacySection: React.FC = () => {
             {t.privacyLead}
           </p>
 
-          <dl className="grid grid-cols-2 gap-px rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800 mb-8">
+          <dl className="grid grid-cols-2 gap-px rounded-md overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800 mb-8">
             {STATS.map(({ value, label }) => (
               <div key={label} className="bg-white dark:bg-[#0f1219] px-5 py-4 flex flex-col-reverse">
                 <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">
@@ -67,7 +67,7 @@ const PrivacySection: React.FC = () => {
           </dl>
 
           {/* Verify it yourself */}
-          <div className="rounded-2xl bg-slate-900 dark:bg-[#0f1219] border border-slate-800 p-6 shadow-lg">
+          <div className="rounded-md bg-slate-900 dark:bg-[#0f1219] border border-slate-800 p-6 ">
             <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-3">
               <Github size={14} />
               {t.privacyOpenSource}
@@ -79,7 +79,7 @@ const PrivacySection: React.FC = () => {
               href={GITHUB_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-bold hover:bg-amber-100 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white text-slate-900 text-sm font-bold hover:bg-amber-100 transition-colors"
             >
               {t.privacyVerifyCta}
               <ArrowUpRight size={16} />
@@ -100,10 +100,10 @@ const PrivacySection: React.FC = () => {
           {POINTS.map(({ title, body, Icon, tone }, i) => (
             <li
               key={title}
-              className="group relative flex flex-col gap-3 p-6 rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-slate-200 dark:border-slate-800/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300"
+              className="group relative flex flex-col gap-3 py-5 border-t border-slate-300 dark:border-slate-700 "
             >
               <div className="flex items-center justify-between">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tone}`}>
+                <div className={`w-10 h-10 rounded-md flex items-center justify-center ${tone}`}>
                   <Icon size={18} />
                 </div>
                 <span aria-hidden="true" className="text-xs font-mono font-bold text-slate-300 dark:text-slate-400">

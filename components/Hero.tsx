@@ -44,49 +44,43 @@ const Hero: React.FC = () => {
   const timeOfDay = useMemo(getTimeOfDayTheme, []);
 
   return (
-    <div className={`relative overflow-hidden bg-white dark:bg-gradient-to-b ${timeOfDay.className} pt-16 pb-36 transition-colors duration-1000 border-b border-slate-200 dark:border-slate-800/50`}>
+    <div className={`relative overflow-hidden bg-white dark:bg-gradient-to-b ${timeOfDay.className} pt-10 lg:pt-16 pb-20 lg:pb-24 transition-colors duration-1000 border-b border-slate-200 dark:border-slate-800/50`}>
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-        {/* Light mode blobs */}
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-indigo-100 rounded-full blur-3xl opacity-50 dark:hidden" />
-        <div className="absolute top-20 -left-20 w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-50 dark:hidden" />
         <div className="hidden dark:block">{timeOfDay.decoration}</div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12">
 
-          <div className="flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold mb-6">
-              <Globe size={12} className="text-red-500 dark:text-amber-400" />
+          <div className="flex-1 min-w-0 text-left">
+            <div className="inline-flex items-center gap-2 tracking-wide text-slate-700 dark:text-slate-300 text-xs font-semibold mb-6">
+              <Globe size={12} className="shrink-0 text-red-500 dark:text-amber-400" />
               <span>{t.heroTagline}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6">
+            <h1 className="text-4xl md:text-5xl xl:text-6xl [text-wrap:balance] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6">
               {t.heroTitle1} <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500 dark:from-amber-400 dark:to-orange-500">{t.heroTitle2}</span>
+              <span className="text-red-700 dark:text-amber-400">{t.heroTitle2}</span>
             </h1>
-            <p className="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-xl leading-relaxed">
               {t.heroDescription}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a href="#products" className="w-full sm:w-auto px-8 py-4 bg-slate-900 dark:bg-amber-600 text-white rounded-xl font-bold hover:bg-red-500 dark:hover:bg-amber-700 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 group shadow-md shadow-amber-600/10">
+            <div className="flex flex-col sm:flex-row items-center justify-start gap-4">
+              <a href="#products" className="w-full sm:w-auto px-6 py-3 bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 rounded-md font-bold hover:bg-red-700 dark:hover:bg-amber-300 transition-all flex items-center justify-center gap-2 group shadow-md shadow-amber-600/10">
                 {t.heroButtonProjects}
                 <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a href="#donate" className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
-                {t.heroButtonSupport}
               </a>
             </div>
           </div>
 
-          <div className="flex-1 w-full max-w-lg lg:max-w-none">
+          <div className="flex-1 min-w-0 w-full max-w-lg lg:max-w-none">
             <SandboxWidget />
           </div>
         </div>
       </div>
 
       {/* Mexican silhouette: Iztaccíhuatl (The Sleeping Woman) */}
-      <svg className="absolute bottom-0 left-0 w-full h-20 text-slate-100 dark:text-[#111827] pointer-events-none transition-colors" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <svg className="absolute bottom-0 left-0 w-full h-14 text-slate-50 dark:text-slate-950 pointer-events-none transition-colors" viewBox="0 0 1440 100" preserveAspectRatio="none">
         <path d="M 0 100 L 0 85 Q 120 80 200 65 Q 260 55 350 45 Q 400 40 450 48 Q 500 55 580 40 Q 640 28 720 28 Q 780 28 850 55 Q 920 80 1000 68 Q 1060 60 1150 78 Q 1250 95 1440 85 L 1440 100 Z" fill="currentColor" />
       </svg>
     </div>

@@ -1,3 +1,4 @@
+import { VOX_LANGUAGES } from "../constants";
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LANGUAGES, Language } from '../i18n';
 import { hasDocsTranslation, loadDocs } from '../i18n/docs';
@@ -50,4 +51,23 @@ describe('studio page docs', () => {
     const text = strings(all[lang]).join(' ').toLowerCase();
     expect(text).not.toMatch(/single developer|one developer|solo developer/);
   });
+});
+
+it('matches the Steam interface and voice roster', () => {
+  expect(VOX_LANGUAGES.map(({ code }) => code)).toEqual([
+    'en', 'fr', 'de', 'ja', 'ko', 'es-419', 'vi', 'cs', 'pt-BR', 'ru', 'uk', 'sk',
+  ]);
+  expect(VOX_LANGUAGES.filter(language => language.audio).map(language => language.code)).toEqual(['ja']);
+});
+
+it.each(LANGUAGES)('keeps Vox store facts and licence sections consistent in %s', lang => {
+  const { vox, voxPrivacy, voxTerms, press } = all[lang];
+  expect(vox.languages.intro).toContain(String(VOX_LANGUAGES.length));
+  expect(vox.requirements.windows.minimum.processor).toContain('i3-10100');
+  for (const platform of [vox.requirements.windows, vox.requirements.linux]) {
+    expect(platform.minimum.storage).toContain('16');
+  }
+  expect(strings(press).join(' ')).toContain('v2.5.0');
+  expect(voxPrivacy.sections.some(section => section.id === 'children')).toBe(false);
+  expect(voxTerms.sections.some(section => section.id === 'licence')).toBe(true);
 });

@@ -15,7 +15,7 @@ const h2Class = 'text-xl font-bold text-slate-900 dark:text-white mb-4';
 // Press kit for Penko Vox: Japanese: facts, ready-to-use descriptions, and art
 const PressPage: React.FC = () => {
   const { t } = useApp();
-  const { press, common } = useDocs();
+  const { press, common, vox } = useDocs();
 
   const features = [t.voxJapaneseFeature1, t.voxJapaneseFeature2, t.voxJapaneseFeature3, t.voxJapaneseFeature4, t.voxJapaneseFeature5];
   const assets = [
@@ -80,7 +80,7 @@ const PressPage: React.FC = () => {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{press.assetsNote}</p>
+            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400"><a className="underline underline-offset-4" href={sitePath('vox/', 'media')}>{vox.media.title}</a></p>
           </section>
         </div>
 

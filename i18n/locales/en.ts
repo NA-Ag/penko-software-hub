@@ -4,7 +4,6 @@ import type { Translation } from '../types';
 export const ui: Translation = {
   // Navbar
   navProjects: 'Apps',
-  navSupport: 'Support Penko',
   navSections: 'Site sections',
   navBreadcrumb: 'Breadcrumb',
   navGitHub: 'GitHub',
@@ -13,9 +12,8 @@ export const ui: Translation = {
   heroTagline: 'Accessible • Open Source • GPL3 Licensed',
   heroTitle1: 'Free software.',
   heroTitle2: 'Private by default. Yours forever.',
-  heroDescription: 'Penko Software has the goal of building free, open-source software that works on any device, new or old, without ecosystem lock-in. No subscriptions. No ads. No tracking. Just software for everyone.',
+  heroDescription: "I make free, open-source apps for reading, writing, music and learning. Try them in your browser. No subscriptions. No ads. No tracking. Just software for everyone.",
   heroButtonProjects: 'Explore Apps',
-  heroButtonSupport: 'Support Penko',
 
   // Widget Demos
   widgetTitle: 'Interactive Demos',
@@ -40,8 +38,10 @@ export const ui: Translation = {
   projectButtonComingSoon: 'Coming Soon',
 
   // Categories
+  browseMedia: "Music",
+  categoryStudy: "Reading & maths",
   categoryOffice: 'Office Suite',
-  categoryLanguage: 'Learning',
+  categoryGames: "Learning games",
   categoryMusic: 'Music Platform',
   categoryCreative: 'Creative Tools',
   categoryEnterprise: 'Enterprise Suite',
@@ -49,19 +49,25 @@ export const ui: Translation = {
   categoryWellness: 'Health & Wellness',
 
   // Project Descriptions
-  descPenkoAdventure: 'A text RPG for practicing languages. Type what you do in the language you\'re learning while an AI narrates, running privately in your browser or through your own Gemini key. Includes CEFR, JLPT and HSK scenarios.',
-  descPenkoWriter: 'A private word processor that runs in your browser and works offline. Write Word-style paged documents, open and save DOCX and PDF, and co-edit live over encrypted peer-to-peer links. No account needed.',
-  descPenkoTune: 'A private player for the music you own. Your library stays on your device with no account, and you can share tracks or listen together with friends over encrypted peer-to-peer links.',
-  descPenkoTyping: 'A retro arcade typing game for building muscle memory on 14 keyboard layouts, including Korean, Russian, Japanese Kana, Arabic and Hebrew.',
-  descPenkoReader: 'An offline reading app for your own books: a paged reader with read-aloud and PDF notes, an RSVP word-by-word speed reader, and reading drills. No account, and nothing leaves your device.',
-  descPenkoSoroban: 'Learn the Japanese abacus step by step with Penko as your teacher: 31 lessons from your first bead to mental math, plus drills, Flash Anzan and Kyu to Dan exams. Works offline, no account.',
-  descPenkoCalc: 'Spreadsheet app with 100+ functions, JavaScript cell support, and offline capabilities. A free alternative to Microsoft Excel and Google Sheets.',
-  descPenkoNote: 'Rich notes application with smart organization, tags, and search. Your thoughts, organized and accessible.',
-  descPenkoSlide: 'Create stunning presentations with beautiful templates and smooth transitions. A free alternative to PowerPoint and Google Slides.',
+  descPenkoAdventure: "Type your next move in a retro adventure. Explore, talk to companions and tap unfamiliar words for help. Classic runs offline.",
+  descPenkoCalc: "Build a budget, explore a spreadsheet with charts and dashboards, or automate repeated steps with Penko Script.",
+  descPenkoShow: "Turn an outline into slides. Add narration, drawings and 3D objects, then rehearse with presenter notes.",
+  descPenkoPaint: "Sketch on separate layers, retouch a photo or open a layered OpenRaster to keep working on it.",
+  descPenkoThought: "Connect notes on a visual board, organize a notebook and turn ideas into study cards.",
+  descPenkoPdf: "Combine pages, make scans searchable in English or Spanish and extract tables for Calc.",
+  descPenkoForms: "Build a bilingual survey or quiz. Share an HTML file, collect the returned files and review the results.",
+  descPenkoWriter: "Draft a letter or a book offline. Review edits, format equations and export to DOCX or PDF. Turn on the encrypted workspace for sensitive drafts.",
+  descPenkoTune: "A private player for the music you own. Follow synced lyrics and shape the sound with a 10-band equalizer. Your library stays on your device with no account, and you can share tracks or listen together with friends over encrypted peer-to-peer links.",
+  descPenkoTyping: "Build accuracy with guided finger placement, then beat your best score across 14 keyboard layouts.",
+  descPenkoReader: "Read your books offline, listen to a chapter or mark up a PDF. Switch to one word at a time to practise speed reading. No account, and nothing leaves your device.",
+  descPenkoJunior: "Read illustrated stories together, choose an ending or make a book of your own. Explore numbers, practise typing and build a first game with Penko.",
+  descPenkoSoroban: "Move your first bead on a Japanese abacus and work up to mental arithmetic in 31 lessons with Penko. Works offline, no account.",
+
+
   descPenkoAccess: 'Secure document sharing and collaboration platform with granular permissions and access controls.',
   descPenkoInsight: 'Business intelligence and data visualization tool to transform numbers into actionable insights.',
   descPenkoPublish: 'Professional document publishing platform to create and share beautiful content online.',
-  descPenkoPdf: 'Full PDF processing tool to edit, merge, split, and convert PDFs. A free alternative to Adobe Acrobat.',
+
   descPenkoVector: 'Vector graphics editor to create logos, icons, and illustrations. A free alternative to Adobe Illustrator.',
   descPenkoImage: 'Photo editing and image manipulation tool with layers and filters. A free alternative to Adobe Photoshop.',
   descPenkoCut: 'Digital design and cutting tool to create patterns and designs for cutting machines.',
@@ -72,9 +78,6 @@ export const ui: Translation = {
   descPenkoPrivate: 'Privacy protection and data anonymization tool to keep your personal information secure.',
   descPenkoGlow: 'Personal transformation and wellness system with analysis, planning, and guides for self-improvement. Powered by glowscope.app.',
 
-  // Donations
-  donationsTagline: '100% Optional',
-  donationsTitle: 'Support Penko',
   voxJapaneseTitle: 'Penko Vox: Japanese',
   voxJapaneseDesc: 'Our complete app for learning Japanese. A local-first AI immersion engine with 38 conversation scenarios across JLPT N5 to N1, plus your own custom scenarios, and a private AI tutor that listens, speaks, and gently corrects you, all running offline on your own computer. No cloud, no subscriptions.',
   voxJapaneseFeature1: '38 Scenarios · N5–N1',
@@ -103,12 +106,14 @@ export const ui: Translation = {
 
   // Status badges
   statusLive: 'Live',
+  statusRC: 'Release Candidate',
+  platformPlan: 'I plan to offer these free web apps on Android and iOS for free, too. Paid apps will require installation and won’t have browser versions.',
   statusAlpha: 'Alpha',
   statusBeta: 'Beta',
   statusComingSoon: 'Coming Soon',
 
   // News
-  newsUpdate1: 'Penko Vox: Japanese v2.1 is out: the Kotoba Islands RPG, voice calls and more.',
+  newsUpdate1: "Penko Vox: Japanese v2.5.0 · 12 interface languages, including five new additions",
   newsUpdate2: 'Penko Reader 3.0 turns it into a full reading app: library, paged reader, read-aloud and RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: a full abacus course from your first bead to mental math, in 16 languages.',
   newsUpdate4: 'Penko Tune is now a private player for your own music, with encrypted sharing between friends.',
@@ -122,17 +127,13 @@ export const ui: Translation = {
   productKeyFeatures: 'Key Features',
   privacyOpenSource: 'Open Source Codebase',
   earlyAccessBadge: 'Early Access',
-  supportOtherTitle: 'Other ways to help',
-  supportStarTitle: 'Star us on GitHub',
-  supportStarDesc: 'A star helps more people discover free, private software.',
   supportIssuesTitle: 'Report bugs & ideas',
-  supportIssuesDesc: 'Found something broken or have a feature idea? Open an issue.',
-  supportPurchaseNote: 'Every purchase directly funds the free apps.',
-  voxUpdateTitle: 'New in v2.1',
-  voxUpdate1: 'Kotoba Islands, an RPG where you talk freely with every resident',
-  voxUpdate2: 'Natural voice calls, with turn-taking, interrupting and echo cancellation',
-  voxUpdate3: 'A new Study Hub with FSRS spaced repetition, plus an offline dictionary with tap-to-lookup',
-  voxUpdate4: 'Controller and Steam Deck support (experimental)',
+  voxDemo: "Try the demo on Steam",
+  voxUpdateTitle: 'New in v2.5.0',
+  voxUpdate1: "12 interface languages, including five new additions",
+  voxUpdate2: "Play mini-games while the app starts",
+  voxUpdate3: "Penko Sensei gives shorter answers with romaji and translations",
+  voxUpdate4: "More natural pauses in voice calls",
   privacyLead: 'No fine print. Here is exactly what you get, and what you don\'t.',
   privacyVerifyCta: 'Browse the source on GitHub',
   privacyStatTrackers: 'Trackers',
@@ -154,24 +155,18 @@ export const ui: Translation = {
   navRoadmap: 'Roadmap',
   whatsNewTitle: 'What\'s new',
   whatsNewVoxCta: 'Learn more',
-  roadmapSubtitle: 'The next apps we\'re building, one at a time and in the open. Follow along on GitHub.',
-  voxVsAdventure: 'Just want to practice languages for fun? Penko Adventure is free and covers 12 languages. Vox is our in-depth app for truly learning Japanese.',
+  roadmapSubtitle: "I’m building these apps one at a time. You can follow my progress on GitHub.",
+  voxVsAdventure: 'Just want to practice languages for fun? Penko Adventure is free and covers 103 languages. Vox is our in-depth app for truly learning Japanese.',
 
   // Trust & contact
   privacyPolicyLink: 'Read the full privacy policy',
   footerByline: 'by Penko Software',
   footerContact: 'Contact',
-  schoolsTitle: 'For schools & universities',
-  schoolsBody: 'Penko Vox: Japanese is available for classroom pilots and yearly institutional licences. It runs entirely on each computer and collects no personal data, so it\'s ready for the classroom.',
-  schoolsCta: 'Contact us',
 
   // Studio structure: free Plaza apps funded by paid apps
   navPaidApps: 'Paid apps',
   navVolunteer: 'Volunteer',
   studioLine: 'Penko Software makes free, open-source apps (Penko Plaza) and funds them with paid apps like Penko Vox.',
-  fundingTitle: 'How Penko is funded',
-  fundingBody: 'Penko Plaza apps are free and open source. We fund them by making a few specialized paid apps, like Penko Vox: Japanese. Buying one is optional, and it directly supports the free apps.',
-  fundingCta: 'See our paid apps',
 
   // Reading options menu
   readingOptions: 'Reading options',

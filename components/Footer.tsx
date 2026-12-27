@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail } from 'lucide-react';
 import { useApp } from '../AppContext';
-import { CONTACT_EMAIL, GITHUB_URL, HUB_REPO_URL, PRODUCTS } from '../constants';
+import { CONTACT_EMAIL, GITHUB_URL, HUB_REPO_URL, PRODUCTS, NEXT_UP_IDS } from '../constants';
 import { sitePath } from '../lib/sitePaths';
 import { PenkoIcon } from './PenkoIcon';
 
@@ -39,7 +39,7 @@ const Footer: React.FC = () => {
             <h2 className={headingClass}>
               <a href={sitePath('')} className="hover:text-red-500 dark:hover:text-amber-400 transition-colors">Penko Plaza</a>
             </h2>
-            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2 text-sm">
+            <ul className="grid grid-cols-2 gap-2 text-sm">
               {PLAZA_APPS.map(app => (
                 <li key={app.name}>
                   <a href={app.href} target="_blank" rel="noreferrer" className={linkClass}>{app.name}</a>
@@ -60,9 +60,10 @@ const Footer: React.FC = () => {
           <div>
             <h2 className={headingClass}>{t.footerLinks}</h2>
             <ul className="space-y-2 text-sm">
+              <li><a href={`${HUB_REPO_URL}/issues`} target="_blank" rel="noreferrer" className={linkClass}>{t.supportIssuesTitle}</a></li>
               <li><a href={GITHUB_URL} target="_blank" rel="noreferrer" className={linkClass}>GitHub</a></li>
               <li><a href={`${HUB_REPO_URL}/blob/main/LICENSE.md`} target="_blank" rel="noreferrer" className={linkClass}>{t.footerLicense}</a></li>
-              <li><a href={sitePath('', 'roadmap')} className={linkClass}>{t.navRoadmap}</a></li>
+              {NEXT_UP_IDS.length > 0 && <li><a href={sitePath('', 'roadmap')} className={linkClass}>{t.navRoadmap}</a></li>}
               <li><a href={sitePath('privacy.html')} className={linkClass}>{t.footerPrivacy}</a></li>
               <li><a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>{t.footerContact}</a></li>
             </ul>

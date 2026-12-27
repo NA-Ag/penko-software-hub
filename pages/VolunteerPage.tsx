@@ -4,90 +4,69 @@ import { useDocs } from '../i18n/docs';
 import { PenkoIcon } from '../components/PenkoIcon';
 import { CUENTAS_WEB_URL } from '../constants';
 
-// Volunteer testing: apps anyone can try for free before they're finished, and how to tell us what they found.
-// Separate from Penko Plaza (finished free apps) and the paid apps; each test app lists where to open it.
 const VolunteerPage: React.FC = () => {
-  const { volunteer: v, common } = useDocs();
+  const { volunteer: v } = useDocs();
 
   return (
-    <div className="max-w-5xl mx-auto px-4 md:px-8 py-12 md:py-16">
-      <header className="text-center max-w-2xl mx-auto mb-12">
-        <div className="flex justify-center mb-4">
-          <PenkoIcon type="default" size={64} pose="walk" />
-        </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">{v.title}</h1>
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16 text-slate-900 dark:text-white">
+      <header className="max-w-3xl mb-8">
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">{v.title}</h1>
         <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">{v.intro}</p>
       </header>
 
-      {/* How it works */}
-      <section className="mb-12">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{v.howTitle}</h2>
-        <ol className="grid gap-4 md:grid-cols-3">
-          {v.how.map((step, i) => (
-            <li key={step} className="flex gap-3 p-5 rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-slate-200 dark:border-slate-800">
-              <span className="w-8 h-8 shrink-0 rounded-full bg-amber-400 text-slate-900 font-extrabold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{step}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Testing now */}
-      <section className="mb-12">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{v.nowTitle}</h2>
-        <article className="grid md:grid-cols-[auto_1fr] gap-6 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#121a2e] via-[#1c2541] to-[#2a3457] border border-white/10 shadow-xl text-white">
-          <div className="w-20 h-20 rounded-2xl bg-[#f2c94c] flex items-center justify-center shadow-lg">
-            <PenkoIcon type="default" size={60} pose="idle" />
+      <article className="grid md:grid-cols-[3fr_2fr] overflow-hidden rounded-lg bg-[#121a2e] text-white">
+        <div className="p-6 sm:p-9 lg:p-12">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
+            <span className="pl-2 border-l-2 border-amber-400 text-amber-300 text-xs font-bold uppercase tracking-wider">{v.nowTitle}</span>
+            <span className="text-sm text-slate-300">{v.freeBadge}</span>
           </div>
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-2xl font-extrabold tracking-tight">Penko Cuentas Claras</h3>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
-                {v.freeBadge}
-              </span>
-            </div>
-            <p className="text-slate-200 leading-relaxed">{v.cuentasDesc}</p>
-            <a
-              href={CUENTAS_WEB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-fit items-center gap-2 px-5 py-3 rounded-xl bg-[#f2c94c] text-[#1b2440] text-sm font-bold shadow-lg hover:brightness-110 transition"
-            >
-              {v.cuentasOpen}
-              <ExternalLink size={16} />
-            </a>
-            <p className="text-sm text-slate-300">{v.cuentasNote}</p>
+          <h2 className="text-3xl lg:text-4xl font-extrabold tracking-tight">Penko Cuentas Claras</h2>
+          <p className="mt-4 text-slate-200 leading-relaxed">{v.cuentasDesc}</p>
+          <a href={CUENTAS_WEB_URL} target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-3 mt-6 px-5 py-3 rounded-md bg-amber-400 text-slate-950 text-sm font-bold hover:bg-amber-300 focus-visible:outline-offset-4">
+            {v.cuentasOpen}
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
+          <p className="mt-3 text-sm text-slate-300">{v.cuentasNote}</p>
+        </div>
+        <div aria-hidden="true" className="hidden md:flex items-center justify-center gap-4 bg-amber-300 text-slate-900"
+          style={{ backgroundImage: 'linear-gradient(#17255412 1px, transparent 1px), linear-gradient(90deg, #17255412 1px, transparent 1px)', backgroundSize: '28px 28px' }}>
+          <PenkoIcon type="default" size={136} pose="jump_right" />
+          <div className="rotate-6 font-mono font-bold text-right text-4xl lg:text-5xl leading-tight">
+            27<br />+ 15
+            <div className="border-t-4 border-current mt-1 pt-1">42</div>
           </div>
-        </article>
-      </section>
-
-      <div className="grid gap-6 md:grid-cols-2 mb-12">
-        <section className="p-6 rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-slate-200 dark:border-slate-800">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-            <MessageCircle size={18} className="text-amber-500" />
-            {v.feedbackTitle}
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{v.feedbackBody}</p>
-        </section>
-        <section className="p-6 rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-slate-200 dark:border-slate-800">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-            <ShieldCheck size={18} className="text-emerald-500" />
-            {v.privacyTitle}
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{v.privacyBody}</p>
-        </section>
-      </div>
-
-      {/* More to come */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-6 rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-dashed border-slate-300 dark:border-slate-700">
-        <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-          <PenkoIcon type="default" size={44} pose="walk" />
         </div>
-        <div>
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{common.comingSoon}</span>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">{v.moreTitle}</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{v.moreBody}</p>
-        </div>
+      </article>
+
+      <div className="grid lg:grid-cols-[3fr_2fr] gap-10 mt-10 lg:mt-14">
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight mb-3">{v.howTitle}</h2>
+          <ol className="divide-y divide-slate-200 dark:divide-slate-800">
+            {v.how.map((step, i) => (
+              <li key={step} className="flex gap-5 py-4 leading-relaxed text-slate-700 dark:text-slate-300">
+                <span className="font-mono font-bold text-amber-800 dark:text-amber-300" aria-hidden="true">0{i + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </section>
+        <aside className="lg:border-l lg:pl-10 border-slate-200 dark:border-slate-800 space-y-7">
+          <section>
+            <h2 className="flex items-center gap-3 text-xl font-bold mb-3">
+              <MessageCircle size={20} className="shrink-0" aria-hidden="true" />{v.feedbackTitle}
+            </h2>
+            <p className="font-medium text-sm mb-2" lang="es">Ajustes → Escríbenos</p>
+            <p className="font-medium text-sm mb-3" lang="en">Settings → Write to us</p>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{v.feedbackBody}</p>
+          </section>
+          <section className="pt-5 border-t border-slate-200 dark:border-slate-800">
+            <h2 className="flex items-center gap-3 font-bold mb-2">
+              <ShieldCheck size={19} className="shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />{v.privacyTitle}
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{v.privacyBody}</p>
+          </section>
+        </aside>
       </div>
     </div>
   );

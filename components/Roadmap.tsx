@@ -16,9 +16,9 @@ const Roadmap: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <section id="roadmap" className="py-20 border-t border-slate-200 dark:border-slate-900 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+    <section id="roadmap" className="py-14 lg:py-16 border-t border-slate-200 dark:border-slate-900 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        <div className="max-w-2xl mb-8">
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
             {t.navRoadmap}
           </h2>
@@ -40,10 +40,10 @@ const Roadmap: React.FC = () => {
             return (
               <li
                 key={app.id}
-                className="relative flex flex-col gap-4 p-6 rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-slate-200 dark:border-slate-800/80 shadow-sm"
+                className="relative flex flex-col gap-4 py-5 border-t border-slate-300 dark:border-slate-700"
               >
                 <div className="flex items-center justify-between">
-                  <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center p-1 ${color.soft}`}>
+                  <div className={`w-14 h-14 flex items-center justify-center`}>
                     <PenkoIcon type={getAppCostume(app.id)} size={48} pose="idle" />
                   </div>
                   <span aria-hidden="true" className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500">

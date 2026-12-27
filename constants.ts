@@ -17,9 +17,13 @@ export const VOX_LANGUAGES = [
   { code: 'de', audio: false },
   { code: 'ja', audio: true },
   { code: 'ko', audio: false },
-  { code: 'zh-Hans', audio: false },
   { code: 'es-419', audio: false },
   { code: 'vi', audio: false },
+  { code: 'cs', audio: false },
+  { code: 'pt-BR', audio: false },
+  { code: 'ru', audio: false },
+  { code: 'uk', audio: false },
+  { code: 'sk', audio: false },
 ];
 // Third-party components in Penko Vox: Japanese, shown on /vox/credits/. Licences were
 // checked against each project's official repository or model card (Sept 2026); keep this
@@ -51,45 +55,120 @@ export const CONTACT_EMAIL = 'contact@penkosoftware.org';
 // Flutter build hosted on its own subdomain (GitHub Pages, like adventure.penkosoftware.org).
 export const CUENTAS_WEB_URL = 'https://cuentas.penkosoftware.org/';
 
-// The Roadmap section shows only these, the apps being built next
-export const NEXT_UP_IDS = ['penko-calc', 'penko-note', 'penko-slide'];
+export const NEXT_UP_IDS: string[] = [];
+
+const junior: Product = {
+  id: 'penko-junior',
+  name: 'Penko Jr',
+  description: 'Read illustrated stories together, choose an ending or make a book of your own. Explore numbers, practise typing and build a first game with Penko.',
+  category: ProductCategory.GAMES,
+  iconName: 'BookOpen',
+  liveUrl: 'https://jr.penkosoftware.org/',
+  features: ['Interactive stories', 'Story creator', 'Numbers and logic', 'First steps in coding', '16 Languages', 'Works Offline'],
+  status: 'beta',
+};
 
 export const PRODUCTS: Product[] = [
   // ===== ACTIVE PROJECTS =====
 
-  // Learning - ALPHA
+  // Learning
   {
     id: 'penko-adventure',
     name: 'Penko Adventure',
-    description: 'A text RPG for practicing languages. Type what you do in the language you\'re learning while an AI narrates, running privately in your browser or through your own Gemini key. Includes CEFR, JLPT and HSK scenarios.',
-    category: ProductCategory.LANGUAGE,
+    description: "Type your next move in a retro adventure. Explore, talk to companions and tap unfamiliar words for help. Classic runs offline.",
+    category: ProductCategory.GAMES,
     iconName: 'Gamepad2',
     repoUrl: 'https://github.com/NA-Ag/penko-adventure',
     liveUrl: 'https://adventure.penkosoftware.org/',
-    features: ['60+ Languages', 'Private In-Browser AI', 'CEFR/JLPT/HSK Scenarios', 'Text-to-Speech', 'Works Offline', 'No Account Needed'],
-    status: 'beta',
-    version: 'v1.8.0-beta.1'
+    features: ['103 practice languages', 'Word lookup', 'Story choices', 'Text-to-Speech', 'Works Offline', 'No Account Needed'],
+    status: 'alpha',
   },
 
-  // Office Suite - ALPHA
+  // Office Suite
   {
     id: 'penko-writer',
     name: 'Penko Writer',
-    description: 'A private word processor that runs in your browser and works offline. Write Word-style paged documents, open and save DOCX and PDF, and co-edit live over encrypted peer-to-peer links. No account needed.',
+    description: "Draft a letter or a book offline. Review edits, format equations and export to DOCX or PDF. Turn on the encrypted workspace for sensitive drafts.",
     category: ProductCategory.OFFICE,
     iconName: 'FileText',
     repoUrl: 'https://github.com/NA-Ag/penko-writer',
     liveUrl: 'https://writer.penkosoftware.org/',
-    features: ['DOCX Import/Export', 'PDF Export', 'Track Changes', 'LaTeX Equations', 'P2P Collaboration', 'Works Offline'],
-    status: 'alpha',
-    version: 'v1.0.0-alpha.1'
+    features: ['DOCX Import/Export', 'PDF Export', 'Track Changes', 'LaTeX Equations', 'Encrypted workspace', 'Works Offline'],
+    status: 'beta',
   },
 
-  // Music Platform - ALPHA
+  {
+    id: 'penko-calc',
+    name: 'Penko Calc',
+    description: "Build a budget, explore a spreadsheet with charts and dashboards, or automate repeated steps with Penko Script.",
+    category: ProductCategory.OFFICE,
+    iconName: 'Table',
+    liveUrl: 'https://calc.penkosoftware.org/',
+    features: ['CSV Import/Export', 'Charts & Graphs', 'Interactive Dashboards', 'Data Validation', 'Works Offline'],
+    status: 'beta',
+    isNew: true,
+  },
+  {
+    id: 'penko-show',
+    name: 'Penko Show',
+    description: "Turn an outline into slides. Add narration, drawings and 3D objects, then rehearse with presenter notes.",
+    category: ProductCategory.OFFICE,
+    iconName: 'Presentation',
+    liveUrl: 'https://show.penkosoftware.org/',
+    features: ['Templates', 'Presenter Mode', 'Multimedia Support', 'Narration', 'Works Offline'],
+    status: 'beta',
+    isNew: true,
+  },
+  {
+    id: 'penko-paint',
+    name: 'Penko Paint',
+    description: "Sketch on separate layers, retouch a photo or open a layered OpenRaster to keep working on it.",
+    category: ProductCategory.OFFICE,
+    iconName: 'Palette',
+    liveUrl: 'https://paint.penkosoftware.org/',
+    features: ['Drawing tools', 'Layers', 'Filters & Effects', 'Export Formats', 'Works Offline'],
+    status: 'beta',
+    isNew: true,
+  },
+  {
+    id: 'penko-thought',
+    name: 'Penko Thought',
+    description: "Connect notes on a visual board, organize a notebook and turn ideas into study cards.",
+    category: ProductCategory.OFFICE,
+    iconName: 'Notebook',
+    liveUrl: 'https://thought.penkosoftware.org/',
+    features: ['Visual boards', 'Study cards', 'Tags & Search', 'Markdown Support', 'Works Offline'],
+    status: 'beta',
+    isNew: true,
+  },
+  {
+    id: 'penko-pdf',
+    name: 'Penko PDF',
+    description: "Combine pages, make scans searchable in English or Spanish and extract tables for Calc.",
+    category: ProductCategory.OFFICE,
+    iconName: 'FileType',
+    liveUrl: 'https://pdf.penkosoftware.org/',
+    features: ['PDF Editing', 'Merge & Split', 'Format Conversion', 'Export Options', 'Works Offline'],
+    status: 'beta',
+    isNew: true,
+  },
+  {
+    id: 'penko-forms',
+    name: 'Penko Forms',
+    description: "Build a bilingual survey or quiz. Share an HTML file, collect the returned files and review the results.",
+    category: ProductCategory.OFFICE,
+    iconName: 'ClipboardList',
+    liveUrl: 'https://forms.penkosoftware.org/',
+    features: ['Question banks', 'Conditional questions', 'Grading', 'Reporting', 'Works Offline'],
+    status: 'beta',
+    isNew: true,
+  },
+
+  // Music Platform
   {
     id: 'penko-tune',
     name: 'Penko Tune',
-    description: 'A private player for the music you own. Your library stays on your device with no account, and you can share tracks or listen together with friends over encrypted peer-to-peer links.',
+    description: "A private player for the music you own. Follow synced lyrics and shape the sound with a 10-band equalizer. Your library stays on your device with no account, and you can share tracks or listen together with friends over encrypted peer-to-peer links.",
     category: ProductCategory.MUSIC,
     iconName: 'Music',
     repoUrl: 'https://github.com/NA-Ag/penko-tune',
@@ -99,26 +178,25 @@ export const PRODUCTS: Product[] = [
     version: 'v0.1.1'
   },
 
-  // Learning - ALPHA
+  // Learning
   {
     id: 'penko-typing',
     name: 'Penko Typing',
-    description: 'A retro arcade typing game for building muscle memory on 14 keyboard layouts, including Korean, Russian, Japanese Kana, Arabic and Hebrew.',
-    category: ProductCategory.LANGUAGE,
+    description: "Build accuracy with guided finger placement, then beat your best score across 14 keyboard layouts.",
+    category: ProductCategory.GAMES,
     iconName: 'Keyboard',
     repoUrl: 'https://github.com/NA-Ag/penko-typing',
     liveUrl: 'https://typing.penkosoftware.org/',
-    features: ['14 Keyboard Layouts', 'Finger Placement Guide', '3 Lesson Levels', 'Local High Scores', 'Works Offline', 'No Account Needed'],
-    status: 'alpha',
-    version: 'v0.1.0-alpha'
+    features: ['14 Keyboard Layouts', 'Finger Placement Guide', '10-stage course', 'Local High Scores', 'Works Offline', 'No Account Needed'],
+    status: 'rc',
   },
 
-  // Learning - BETA
+  // Learning
   {
     id: 'penko-reader',
     name: 'Penko Reader',
-    description: 'An offline reading app for your own books: a paged reader with read-aloud and PDF notes, an RSVP word-by-word speed reader, and reading drills. No account, and nothing leaves your device.',
-    category: ProductCategory.LANGUAGE,
+    description: "Read your books offline, listen to a chapter or mark up a PDF. Switch to one word at a time to practise speed reading. No account, and nothing leaves your device.",
+    category: ProductCategory.STUDY,
     iconName: 'BookOpen',
     repoUrl: 'https://github.com/NA-Ag/penko-reader',
     liveUrl: 'https://reader.penkosoftware.org/',
@@ -128,50 +206,24 @@ export const PRODUCTS: Product[] = [
     isNew: true
   },
 
-  // Learning - ALPHA
+  // Learning
   {
     id: 'penko-soroban',
     name: 'Penko Soroban',
-    description: 'Learn the Japanese abacus step by step with Penko as your teacher: 31 lessons from your first bead to mental math, plus drills, Flash Anzan and Kyu to Dan exams. Works offline, no account.',
-    category: ProductCategory.LANGUAGE,
+    description: "Move your first bead on a Japanese abacus and work up to mental arithmetic in 31 lessons with Penko. Works offline, no account.",
+    category: ProductCategory.STUDY,
     iconName: 'Calculator',
     repoUrl: 'https://github.com/NA-Ag/penko-soroban',
     liveUrl: 'https://soroban.penkosoftware.org/',
     features: ['Guided Lessons', 'Virtual Soroban', 'Flash Anzan', 'Kyu/Dan Exams', '16 Languages', 'Works Offline'],
-    status: 'alpha',
-    version: 'v2.0.0-alpha.1'
+    status: 'rc',
   },
+
+  junior,
 
   // ===== COMING SOON PROJECTS =====
 
   // Office Suite
-  {
-    id: 'penko-calc',
-    name: 'Penko Calc',
-    description: 'Spreadsheet application with 100+ functions, JavaScript cell support, and offline capability. A free alternative to Microsoft Excel and Google Sheets.',
-    category: ProductCategory.OFFICE,
-    iconName: 'Table',
-    features: ['100+ Functions', 'JavaScript Cells', 'CSV Import/Export', 'Offline Mode', 'Charts & Graphs', 'Data Validation'],
-    status: 'coming-soon'
-  },
-  {
-    id: 'penko-note',
-    name: 'Penko Note',
-    description: 'Private note-taking with smart organization, tags, and search. Your thoughts, organized and accessible.',
-    category: ProductCategory.OFFICE,
-    iconName: 'StickyNote',
-    features: ['Rich Text', 'Tags & Search', 'Offline Mode', 'Cloud Sync', 'Markdown Support'],
-    status: 'coming-soon'
-  },
-  {
-    id: 'penko-slide',
-    name: 'Penko Slide',
-    description: 'Create stunning presentations with beautiful templates and smooth transitions. A free alternative to PowerPoint and Google Slides.',
-    category: ProductCategory.OFFICE,
-    iconName: 'Presentation',
-    features: ['Beautiful Templates', 'Presenter Mode', 'Multimedia Support', 'PDF Export', 'Offline Mode', 'Collaboration'],
-    status: 'coming-soon'
-  },
   {
     id: 'penko-access',
     name: 'Penko Access',
@@ -201,15 +253,6 @@ export const PRODUCTS: Product[] = [
   },
 
   // Creative Tools
-  {
-    id: 'penko-pdf',
-    name: 'Penko PDF',
-    description: 'PDF manipulation tool for editing, merging, splitting, and converting PDFs. A free alternative to Adobe Acrobat.',
-    category: ProductCategory.CREATIVE,
-    iconName: 'FileType',
-    features: ['PDF Editing', 'Merge & Split', 'Format Conversion', 'Offline Mode', 'Batch Processing'],
-    status: 'coming-soon'
-  },
   {
     id: 'penko-vector',
     name: 'Penko Vector',

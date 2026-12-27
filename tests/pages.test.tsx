@@ -98,6 +98,9 @@ describe('studio pages', () => {
     expect(within(sections).getByRole('link', { name: 'Paid apps' }).getAttribute('href')).toBe('../products/');
     expect(screen.getByRole('link', { name: new RegExp(docs.volunteer.cuentasOpen) }).getAttribute('href')).toBe(CUENTAS_WEB_URL);
     expect(screen.getByText(docs.volunteer.feedbackBody)).toBeTruthy();
+    for (const step of docs.volunteer.how) expect(screen.getByText(step)).toBeTruthy();
+    expect(screen.getByText("Ajustes → Escríbenos")).toBeTruthy();
+    expect(screen.getByText("Settings → Write to us")).toBeTruthy();
     // No email address in the feedback box: reports come through the app's form (spam protection)
     const feedback = screen.getByRole('heading', { name: docs.volunteer.feedbackTitle }).closest('section');
     expect(feedback?.textContent).not.toContain('@');
@@ -147,4 +150,22 @@ describe('studio pages', () => {
     expect(screen.getByRole('link', { name: /App icon/ }).hasAttribute('download')).toBe(true);
     expect(screen.getByRole('link', { name: /Capsule art/ }).hasAttribute('download')).toBe(true);
   });
+});
+
+it('links to the main Vox sections and keeps the trailer inactive during gallery browsing', async () => {
+  const user = userEvent.setup();
+  renderPage('vox', '../');
+  const header = document.querySelector('header')!;
+  for (const id of ['features','requirements','faq','support']) {
+    expect(header.querySelector('a[href="#'+id+'"]')).toBeTruthy();
+    expect(document.querySelectorAll('#'+id)).toHaveLength(1);
+  }
+  const gallery = within(document.getElementById('media')!);
+  expect(gallery.getByRole('button',{name:docs.vox.media.playTrailer})).toBeTruthy();
+  await user.click(gallery.getByRole('button',{name:docs.vox.media.next}));
+  expect(gallery.queryByRole('button',{name:docs.vox.media.playTrailer})).toBeNull();
+  expect(document.querySelector('#media img[src*="-full.jpg"]')).toBeTruthy();
+  await user.click(gallery.getByRole('button',{name:docs.vox.media.previous}));
+  expect(gallery.getByRole('button',{name:docs.vox.media.playTrailer})).toBeTruthy();
+  expect(document.querySelector('video')).toBeNull();
 });

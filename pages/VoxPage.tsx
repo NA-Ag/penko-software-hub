@@ -1,18 +1,17 @@
 import React, { useMemo } from 'react';
 import {
-  BookOpenCheck, Brain, Cpu, Check, ChevronDown, CheckCircle2, ExternalLink, FileText, Gamepad2, GraduationCap, Heart,
+  BookOpenCheck, Brain, Cpu, Check, ChevronDown, ExternalLink, FileText, Gamepad2,
   KeyRound, Mail, Scale, MessageCircle, Mic, Minus, Monitor, Newspaper, PenLine, Phone, Rocket, Shield, TrendingUp, Volume2,
   LucideIcon,
 } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { useDocs } from '../i18n/docs';
 import type { RequirementSet } from '../i18n/docs/types';
-import { CONTACT_EMAIL, VOX_FORUMS_URL, VOX_LANGUAGES, VOX_PLATFORMS, voxSteamLink } from '../constants';
+import { CONTACT_EMAIL, VOX_STEAM_URL, VOX_FORUMS_URL, VOX_LANGUAGES, VOX_PLATFORMS, voxSteamLink } from '../constants';
 import { sitePath } from '../lib/sitePaths';
 import { ConfirmNotes } from './DocBlocks';
 import Breadcrumbs from '../components/Breadcrumbs';
 import VoxMedia from './VoxMedia';
-import voxCapsuleUrl from '../assets/vox_capsule.svg';
 import voxIconUrl from '../assets/vox_icon.svg';
 
 const SteamLogo: React.FC<{ className?: string }> = ({ className }) => (
@@ -23,19 +22,19 @@ const SteamLogo: React.FC<{ className?: string }> = ({ className }) => (
 
 // Icons for the "How it works" pillars and the feature cards, in the same order as the text
 const PILLAR_ICONS: LucideIcon[] = [Mic, Brain, PenLine, Volume2];
-const FEATURE_ICONS: LucideIcon[] = [Gamepad2, Phone, BookOpenCheck, PenLine, TrendingUp, Shield, KeyRound];
+const FEATURE_ICONS: LucideIcon[] = [Gamepad2, Phone, BookOpenCheck, PenLine, TrendingUp, Shield, KeyRound, BookOpenCheck];
 const REQUIREMENT_ROWS: (keyof RequirementSet)[] = ['os', 'processor', 'memory', 'graphics', 'storage', 'sound', 'notes'];
 
-const sectionClass = 'max-w-6xl mx-auto px-4 md:px-8 py-16';
+const sectionClass = 'max-w-7xl mx-auto px-4 md:px-8 py-12';
 const h2Class = 'text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6';
-const cardClass = 'rounded-2xl bg-white dark:bg-[#0f1219]/90 border border-slate-200 dark:border-slate-800/80 shadow-sm';
+const cardClass = 'border-t border-slate-300 dark:border-slate-700';
 
 const SteamButton: React.FC<{ label: string; placement: string }> = ({ label, placement }) => (
   <a
     href={voxSteamLink(placement)}
     target="_blank"
     rel="noreferrer"
-    className="inline-flex items-center justify-center gap-2.5 py-3.5 px-7 whitespace-nowrap rounded-xl bg-gradient-to-r from-red-500 to-amber-500 text-white text-sm font-bold shadow-lg shadow-red-900/30 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all"
+    className="vox-steam"
   >
     <SteamLogo className="w-5 h-5 shrink-0" />
     {label}
@@ -47,7 +46,7 @@ const VoxPage: React.FC = () => {
   const { t, language } = useApp();
   const { vox, common } = useDocs();
 
-  const features = [t.voxJapaneseFeature1, t.voxJapaneseFeature2, t.voxJapaneseFeature3, t.voxJapaneseFeature4, t.voxJapaneseFeature5];
+  const faq = vox.faq;
   const updates = [t.voxUpdate1, t.voxUpdate2, t.voxUpdate3, t.voxUpdate4];
 
   // Language names in the visitor's own language, from the browser (no translation needed)
@@ -67,67 +66,52 @@ const VoxPage: React.FC = () => {
   return (
     <>
       {/* Hero: always dark, echoing the capsule art's night sky */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0c0a12] via-[#1c1328] to-[#3c1a3b]">
-        <div className="absolute -top-24 right-1/3 w-96 h-96 bg-red-500/20 rounded-full blur-[110px] pointer-events-none" />
+      <section className="relative overflow-hidden vox-night">
         <Breadcrumbs
           onDark
-          className="relative max-w-6xl mx-auto px-4 md:px-8 pt-6"
+          className="relative max-w-7xl mx-auto px-4 md:px-8 pt-6"
           items={[{ label: t.navPaidApps, href: sitePath('products/') }, { label: t.voxJapaneseTitle }]}
         />
-        <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-8 pb-12 md:pb-20 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
-          <img src={voxCapsuleUrl} alt={t.voxJapaneseTitle} width={1232} height={706} className="w-full h-auto rounded-2xl ring-1 ring-white/10 shadow-2xl" />
+        <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-6 pb-10 md:pb-14 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)] gap-6 lg:gap-12 items-center">
           <div className="flex flex-col">
-            <div className="flex flex-wrap items-center gap-2 mb-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4">
+              <span className="inline-flex items-center border-l-2 border-amber-400 pl-2 text-amber-300 text-xs font-bold uppercase tracking-wider">
                 {t.earlyAccessBadge}
               </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/15 text-slate-300 text-xs font-medium">{t.voxFullRelease}</span>
+              <span className="inline-flex items-center text-slate-300 text-xs font-medium">{t.voxFullRelease}</span>
             </div>
             <div className="flex items-center gap-4 mb-4">
-              <img src={voxIconUrl} alt="" width={64} height={64} className="w-16 h-16 rounded-2xl ring-1 ring-white/15 shadow-lg shrink-0" />
+              <img src={voxIconUrl} alt="" width={64} height={64} className="w-12 h-12 sm:w-16 sm:h-16 rounded-md ring-1 ring-white/15 shadow-lg shrink-0" />
               <div>
-                <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">{t.voxJapaneseTitle}</h1>
-                <p className="text-base font-medium text-rose-200/90">{vox.heroTitle}</p>
+                <h1 className="text-2xl sm:text-3xl xl:text-[2.55rem] xl:leading-tight font-extrabold text-white tracking-tight">{t.voxJapaneseTitle}</h1>
+                <p className="mt-1 text-base sm:text-lg font-medium text-rose-200">{vox.heroTitle}</p>
               </div>
             </div>
             <p className="text-slate-300 leading-relaxed mb-5">{t.voxJapaneseDesc}</p>
-            <ul className="flex flex-wrap gap-2 mb-5">
-              {features.map(feature => (
-                <li key={feature} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
-                  <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
             <p className="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-6">
               <Monitor size={15} className="text-slate-400 shrink-0" />
               {VOX_PLATFORMS.join(' · ')}
             </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <SteamButton label={t.voxJapaneseCta} placement="vox_hero" />
-              <p className="text-xs text-slate-400">{vox.priceNote}</p>
+              <p className="text-sm text-slate-300">{vox.priceNote}<br /><a href={VOX_STEAM_URL} className="underline underline-offset-4 hover:text-white">{t.voxDemo}</a></p>
             </div>
             {/* Set expectations before purchase: the local AI needs capable hardware */}
-            <p className="mt-4 flex items-start gap-2 text-sm text-amber-200">
+            <p className="mt-5 pt-4 border-t border-white/15 flex items-start gap-2 text-sm text-amber-100">
               <Cpu size={16} className="shrink-0 mt-0.5" />
               <span>
                 {vox.hardwareNote}{' '}
-                <a href="#requirements" className="font-semibold underline underline-offset-2 hover:text-white whitespace-nowrap">{vox.checkRequirements}</a>
+                <a href="#requirements" className="font-semibold underline underline-offset-2 hover:text-white">{vox.checkRequirements}</a>
               </span>
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-xs text-slate-400">
-              <Heart size={12} className="text-rose-400 fill-current shrink-0" />
-              {t.supportPurchaseNote}
-            </p>
           </div>
+          <VoxMedia />
         </div>
       </section>
 
-      <VoxMedia />
-
-      {/* New in v2.1 */}
+      {/* Latest Steam update */}
       <section className={`${sectionClass} pb-0`}>
-        <div className="rounded-2xl border border-amber-300/60 dark:border-amber-400/20 bg-amber-50 dark:bg-amber-400/[0.06] p-6">
+        <div className="border-l-2 border-amber-500 pl-5 sm:pl-8">
           <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-4">
             <Rocket size={15} />
             {t.voxUpdateTitle}
@@ -146,12 +130,12 @@ const VoxPage: React.FC = () => {
       {/* How it works */}
       <section className={sectionClass}>
         <h2 className={h2Class}>{vox.pillarsTitle}</h2>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-7">
           {vox.pillars.map((pillar, i) => {
             const Icon = PILLAR_ICONS[i] ?? Check;
             return (
-              <li key={pillar.title} className={`${cardClass} p-5`}>
-                <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-300 flex items-center justify-center mb-3">
+              <li key={pillar.title} className={`${cardClass} py-5`}>
+                <div className="w-6 h-7 text-rose-600 dark:text-rose-300 flex items-center justify-center mb-3">
                   <Icon size={18} />
                 </div>
                 <h3 className="font-bold text-slate-900 dark:text-white mb-1">{pillar.title}</h3>
@@ -163,14 +147,14 @@ const VoxPage: React.FC = () => {
       </section>
 
       {/* Features */}
-      <section className={`${sectionClass} pt-0`}>
+      <section id="features" className={`${sectionClass} pt-0`}>
         <h2 className={h2Class}>{vox.sectionFeatures}</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7">
           {vox.features.map((feature, i) => {
             const Icon = FEATURE_ICONS[i] ?? Check;
             return (
-              <div key={feature.title} className={`${cardClass} p-5`}>
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+              <div key={feature.title} className={`${cardClass} py-5`}>
+                <div className="w-6 h-7 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
                   <Icon size={18} />
                 </div>
                 <h3 className="font-bold text-slate-900 dark:text-white mb-1">{feature.title}</h3>
@@ -282,33 +266,13 @@ const VoxPage: React.FC = () => {
         </div>
       </section>
 
-      {/* For schools & universities */}
-      <section className={`${sectionClass} pt-0`}>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-5 p-6 sm:p-8 rounded-3xl bg-emerald-50 dark:bg-emerald-400/[0.06] border border-emerald-200 dark:border-emerald-400/20">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-            <GraduationCap size={22} />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{t.schoolsTitle}</h2>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{t.schoolsBody}</p>
-          </div>
-          <a
-            href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Penko Vox: Japanese for schools')}`}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:bg-slate-700 dark:hover:bg-amber-100 transition-colors shrink-0"
-          >
-            <Mail size={16} />
-            {t.schoolsCta}
-          </a>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section id="faq" className={`${sectionClass} pt-0`}>
         <h2 className={h2Class}>{vox.faqTitle}</h2>
         <ConfirmNotes id="vox/faq" />
-        <div className="space-y-3 max-w-4xl">
-          {vox.faq.map(item => (
-            <details key={item.q} className={`${cardClass} group px-5 py-4`}>
+        <div className="max-w-4xl border-b border-slate-300 dark:border-slate-700">
+          {faq.map(item => (
+            <details key={item.q} className={`${cardClass} group py-5`}>
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-white">
                 {item.q}
                 <ChevronDown size={18} className="shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
@@ -326,11 +290,11 @@ const VoxPage: React.FC = () => {
             <h2 className={h2Class}>{vox.support.title}</h2>
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">{vox.support.body}</p>
             <div className="flex flex-wrap gap-3">
-              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:bg-slate-700 dark:hover:bg-amber-100 transition-colors">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:bg-slate-700 dark:hover:bg-amber-100 transition-colors">
                 <Mail size={16} />
                 {vox.support.email}
               </a>
-              <a href={VOX_FORUMS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              <a href={VOX_FORUMS_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                 <MessageCircle size={16} />
                 {vox.support.forums}
               </a>
@@ -350,10 +314,10 @@ const VoxPage: React.FC = () => {
       </section>
 
       {/* Closing call to action */}
-      <section className="bg-gradient-to-br from-[#0c0a12] via-[#1c1328] to-[#3c1a3b]">
-        <div className="max-w-6xl mx-auto px-4 md:px-8 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <section className="vox-night">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <img src={voxIconUrl} alt="" width={56} height={56} className="w-14 h-14 rounded-2xl ring-1 ring-white/15" />
+            <img src={voxIconUrl} alt="" width={56} height={56} className="w-14 h-14 rounded-md ring-1 ring-white/15" />
             <p className="text-xl font-extrabold text-white">{vox.heroTitle}</p>
           </div>
           <SteamButton label={t.voxJapaneseCta} placement="vox_closing" />

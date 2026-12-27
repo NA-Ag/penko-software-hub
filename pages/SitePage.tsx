@@ -1,8 +1,9 @@
+import { NEXT_UP_IDS } from '../constants';
 import React from 'react';
 import { useApp } from '../AppContext';
 import { useDocs } from '../i18n/docs';
 import { sitePath } from '../lib/sitePaths';
-import PageShell, { PlazaBrand } from '../components/PageShell';
+import PageShell from '../components/PageShell';
 import StudioShell from './StudioShell';
 import DocPage from './DocPage';
 import ProductsPage from './ProductsPage';
@@ -30,13 +31,11 @@ const SitePage: React.FC<{ page: PageId }> = ({ page }) => {
       return (
         <PageShell
           area="plaza"
-          brand={<PlazaBrand />}
-          byline={t.footerByline}
+          brand="Penko Software"
           brandHref={sitePath('')}
           links={[
             { href: sitePath('', 'products'), label: t.navProjects },
-            { href: sitePath('', 'roadmap'), label: t.navRoadmap },
-            { href: sitePath('', 'donate'), label: t.navSupport },
+            ...(NEXT_UP_IDS.length ? [{ href: sitePath('', 'roadmap'), label: t.navRoadmap }] : []),
           ]}
         >
           <DocPage pageId="plaza-privacy" legal title={docs.plazaPrivacy.title} intro={docs.plazaPrivacy.summary} sections={docs.plazaPrivacy.sections} crumbs={[{ label: 'Penko Plaza', href: sitePath('') }, { label: t.footerPrivacy }]} />
@@ -52,7 +51,13 @@ const SitePage: React.FC<{ page: PageId }> = ({ page }) => {
       );
     case 'vox':
       return (
-        <StudioShell extraLinks={[{ href: sitePath('vox/guide/'), label: docs.common.guide }, { href: '#support', label: docs.vox.support.title }]}>
+        <StudioShell extraLinks={[
+          { href: '#features', label: docs.vox.sectionFeatures },
+          { href: '#requirements', label: docs.vox.requirements.title },
+          { href: '#faq', label: docs.vox.faqTitle },
+          { href: sitePath('vox/guide/'), label: docs.common.guide },
+          { href: '#support', label: docs.vox.support.title },
+        ]}>
           <VoxPage />
         </StudioShell>
       );

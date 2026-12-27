@@ -1,6 +1,7 @@
 export enum ProductCategory {
   OFFICE = 'Office Suite',
-  LANGUAGE = 'Learning',
+  GAMES = 'Learning games',
+  STUDY = 'Reading and maths',
   MUSIC = 'Music Platform',
   CREATIVE = 'Creative Tools',
   ENTERPRISE = 'Enterprise Suite',
@@ -17,7 +18,7 @@ export interface Product {
   repoUrl?: string; // Optional for coming soon projects
   liveUrl?: string; // Live demo URL
   features: string[];
-  status?: 'live' | 'alpha' | 'beta' | 'coming-soon'; // Project status
+  status?: 'live' | 'alpha' | 'beta' | 'rc' | 'coming-soon'; // Project status
   version?: string; // Current version
   isNew?: boolean; // Show "New" badge
 }

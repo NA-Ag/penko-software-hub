@@ -77,8 +77,6 @@ export interface Docs {
     feedbackBody: string; // how to use the app's own feedback form (no email address shown: keeps spam out)
     privacyTitle: string;
     privacyBody: string;
-    moreTitle: string;
-    moreBody: string;
   };
 
   vox: {
@@ -145,7 +143,6 @@ export interface Docs {
     long: string[];
     featuresTitle: string;
     assetsTitle: string;
-    assetsNote: string;
     icon: string;
     capsule: string;
     download: string;
