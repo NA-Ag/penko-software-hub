@@ -57,7 +57,7 @@ export const ui: Translation = {
   descPenkoPdf: "Ghép trang, nhận dạng văn bản tiếng Anh hoặc tiếng Tây Ban Nha trên bản quét và trích xuất bảng cho Calc.",
   descPenkoForms: "Tạo khảo sát hoặc bài kiểm tra song ngữ. Chia sẻ tệp HTML, thu tệp trả lời và xem kết quả.",
   descPenkoWriter: "Viết thư hoặc sách ngoại tuyến. Xem lại chỉnh sửa, chèn phương trình và xuất DOCX hoặc PDF. Bật không gian làm việc mã hóa cho bản nháp riêng tư.",
-  descPenkoTune: "Trình phát nhạc riêng tư cho nhạc bạn đang có. Theo dõi lời bài hát đồng bộ và chỉnh âm bằng bộ cân bằng 10 băng tần. Thư viện ở lại trên thiết bị của bạn, không cần tài khoản, và bạn có thể chia sẻ bài hát hoặc nghe cùng bạn bè qua liên kết ngang hàng được mã hóa.",
+  descPenkoTune: "Trình phát nhạc riêng tư cho nhạc bạn đang có. Theo dõi lời bài hát đồng bộ và chỉnh âm bằng bộ cân bằng 10 băng tần. Thư viện ở lại trên thiết bị của bạn, không cần tài khoản, và bạn có thể nghe cùng bạn bè qua kết nối ngang hàng được mã hóa.",
   descPenkoTyping: "Luyện đặt ngón tay theo hướng dẫn và phá kỷ lục trên 14 bố cục bàn phím.",
   descPenkoReader: "Đọc ngoại tuyến, nghe một chương hoặc ghi chú trên PDF. Luyện đọc nhanh từng từ một. Không cần tài khoản, không gì rời khỏi thiết bị của bạn.",
   descPenkoJunior: "Cùng đọc truyện tranh, chọn kết thúc hoặc tự làm sách. Khám phá các con số, luyện gõ phím và tạo trò chơi đầu tiên cùng Penko.",

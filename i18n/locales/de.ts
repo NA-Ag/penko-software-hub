@@ -48,7 +48,7 @@ export const ui: Translation = {
   descPenkoPdf: "Kombiniere Seiten, mache englische oder spanische Scans durchsuchbar und extrahiere Tabellen für Calc.",
   descPenkoForms: "Erstelle zweisprachige Umfragen oder Tests. Teile die HTML-Datei, sammle die Antwortdateien und werte sie aus.",
   descPenkoWriter: "Schreibe offline Briefe oder Bücher. Prüfe Änderungen, setze Formeln und exportiere DOCX oder PDF. Aktiviere für sensible Entwürfe den verschlüsselten Arbeitsbereich.",
-  descPenkoTune: "Ein privater Player für deine eigene Musik. Lies synchronisierte Songtexte mit und passe den Klang mit dem 10-Band-Equalizer an. Deine Bibliothek bleibt ohne Konto auf deinem Gerät, und du kannst Titel teilen oder mit Freunden gemeinsam hören – über verschlüsselte P2P-Links.",
+  descPenkoTune: "Ein privater Player für deine eigene Musik. Lies synchronisierte Songtexte mit und passe den Klang mit dem 10-Band-Equalizer an. Deine Bibliothek bleibt ohne Konto auf deinem Gerät, und du kannst über eine verschlüsselte P2P-Verbindung gemeinsam mit Freunden hören.",
   descPenkoTyping: "Übe mit der Fingerhilfe und schlage deinen Rekord auf 14 Tastaturbelegungen.",
   descPenkoReader: "Lies offline, höre ein Kapitel oder kommentiere ein PDF. Übe Schnelllesen Wort für Wort. Kein Konto, nichts verlässt dein Gerät.",
   descPenkoJunior: "Lest gemeinsam Bildergeschichten, wählt ein Ende oder gestaltet ein eigenes Buch. Entdeckt Zahlen, übt das Tippen und baut mit Penko euer erstes Spiel.",

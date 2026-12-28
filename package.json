@@ -5,7 +5,6 @@
   "description": "Penko Plaza: the home of Penko Software's free, open-source apps",
   "author": "Penko Software <contact@penkosoftware.org>",
   "type": "module",
-  "main": "electron/main.js",
   "engines": {
     "node": ">=22.22"
   },
@@ -13,8 +12,6 @@
     "dev": "vite",
     "build": "tsc && vite build && vite build --ssr prerender/server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && electron .\"",
-    "electron:build": "npm run build && electron-builder",
     "test": "vitest run",
     "check:links": "node scripts/check-links.mjs",
     "fetch:steam-media": "node scripts/fetch-steam-media.mjs --force",
@@ -39,9 +36,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.6.1",
-    "concurrently": "^9.2.1",
-    "electron": "^40.0.0",
-    "electron-builder": "^26.4.0",
     "jsdom": "^30.1.1",
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",
@@ -50,32 +44,6 @@
     "typescript": "~5.8.2",
     "vite": "^6.2.0",
     "vite-plugin-pwa": "^1.2.0",
-    "vitest": "^3.2.7",
-    "wait-on": "^9.0.3"
-  },
-  "build": {
-    "appId": "org.penkosoftware.hub",
-    "productName": "Penko Plaza",
-    "icon": "public/pwa-512x512.png",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "electron/**/*"
-    ],
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "category": "Utility"
-    },
-    "win": {
-      "target": "nsis"
-    },
-    "mac": {
-      "target": "dmg"
-    }
+    "vitest": "^3.2.7"
   }
 }

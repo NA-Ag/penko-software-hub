@@ -168,7 +168,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'penko-tune',
     name: 'Penko Tune',
-    description: "A private player for the music you own. Follow synced lyrics and shape the sound with a 10-band equalizer. Your library stays on your device with no account, and you can share tracks or listen together with friends over encrypted peer-to-peer links.",
+    description: "A private player for the music you own. Follow synced lyrics and shape the sound with a 10-band equalizer. Your library stays on your device with no account, and you can listen together with friends over an encrypted peer-to-peer connection.",
     category: ProductCategory.MUSIC,
     iconName: 'Music',
     repoUrl: 'https://github.com/NA-Ag/penko-tune',

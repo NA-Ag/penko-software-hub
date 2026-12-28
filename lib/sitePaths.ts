@@ -5,7 +5,7 @@ import type { Language } from '../i18n/types';
 // declares its language and how to get back to the site root:
 //   <html data-lang="es" data-root="../../">
 // Links are built relative to that root, which keeps them working on GitHub Pages, in the
-// offline cache, and in the desktop app's file:// build.
+// offline cache, and when a page is opened from disk (file://).
 
 export type SitePath =
   | ''

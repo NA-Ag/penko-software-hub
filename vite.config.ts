@@ -2,6 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { contentPolicy } from './contentPolicy';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -27,7 +28,7 @@ export default defineConfig(({ isSsrBuild }) => {
       base: './',
       build: {
         copyPublicDir: !isSsrBuild,
-        // One HTML file per page, so each URL works on GitHub Pages, offline, and in the desktop app
+        // One HTML file per page, so each URL works on GitHub Pages and offline
         rollupOptions: isSsrBuild ? undefined : {
           input: {
             main: r('index.html'),
@@ -49,6 +50,7 @@ export default defineConfig(({ isSsrBuild }) => {
       },
       plugins: isSsrBuild ? [react()] : [
         react(),
+    contentPolicy(),
         VitePWA({
           registerType: 'autoUpdate',
           // Registered in lib/registerServiceWorker.ts so it works from nested pages too

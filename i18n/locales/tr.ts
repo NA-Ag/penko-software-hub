@@ -48,7 +48,7 @@ export const ui: Translation = {
   descPenkoPdf: "Sayfaları birleştirin, İngilizce veya İspanyolca taramalarda metni tanıyın ve Calc için tabloları çıkarın.",
   descPenkoForms: "İki dilli anket veya sınav hazırlayın. HTML dosyasını paylaşın, yanıt dosyalarını toplayın ve sonuçları inceleyin.",
   descPenkoWriter: "Çevrimdışı mektup veya kitap yaz. Değişiklikleri incele, denklem ekle ve DOCX veya PDF olarak aktar. Özel taslaklar için şifreli çalışma alanını aç.",
-  descPenkoTune: "Sahip olduğun müzikler için gizlilik odaklı bir oynatıcı. Eşzamanlı şarkı sözlerini takip et ve 10 bantlı ekolayzırla sesi ayarla. Kütüphanen hesap olmadan cihazında kalır; şifreli eşler arası bağlantılarla arkadaşlarınla parça paylaşabilir ya da birlikte dinleyebilirsin.",
+  descPenkoTune: "Sahip olduğun müzikler için gizlilik odaklı bir oynatıcı. Eşzamanlı şarkı sözlerini takip et ve 10 bantlı ekolayzırla sesi ayarla. Kütüphanen hesap olmadan cihazında kalır; şifreli eşler arası bağlantıyla arkadaşlarınla birlikte dinleyebilirsin.",
   descPenkoTyping: "Parmak kılavuzuyla çalış ve 14 klavye düzeninde rekorunu kır.",
   descPenkoReader: "Çevrimdışı oku, bir bölüm dinle veya PDF’ye not ekle. Kelime kelime hızlı okuma çalış. Hesap yok, hiçbir şey cihazından çıkmaz.",
   descPenkoJunior: "Birlikte resimli öyküler okuyun, bir son seçin ya da kendi kitabınızı oluşturun. Penko ile sayıları keşfedin, klavyede yazmayı öğrenin ve ilk oyununuzu yapın.",

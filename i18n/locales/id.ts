@@ -49,7 +49,7 @@ export const ui: Translation = {
   descPenkoPdf: "Gabungkan halaman, kenali teks pindaian bahasa Inggris atau Spanyol, dan ekstrak tabel untuk Calc.",
   descPenkoForms: "Buat survei atau kuis dwibahasa. Bagikan berkas HTML, kumpulkan berkas jawaban, lalu tinjau hasilnya.",
   descPenkoWriter: "Tulis surat atau buku offline. Tinjau perubahan, sisipkan persamaan, lalu ekspor ke DOCX atau PDF. Aktifkan ruang kerja terenkripsi untuk draf pribadi.",
-  descPenkoTune: "Pemutar privat untuk musik milikmu sendiri. Ikuti lirik yang tersinkron dan atur suara dengan equalizer 10 pita. Pustakamu tetap di perangkatmu tanpa akun, dan kamu bisa berbagi lagu atau mendengarkan bersama teman lewat tautan P2P terenkripsi.",
+  descPenkoTune: "Pemutar privat untuk musik milikmu sendiri. Ikuti lirik yang tersinkron dan atur suara dengan equalizer 10 pita. Pustakamu tetap di perangkatmu tanpa akun, dan kamu bisa mendengarkan bersama teman lewat koneksi P2P terenkripsi.",
   descPenkoTyping: "Ikuti panduan posisi jari dan pecahkan rekormu di 14 tata letak papan ketik.",
   descPenkoReader: "Baca offline, dengarkan bab buku atau beri catatan pada PDF. Latih membaca cepat kata demi kata. Tanpa akun, dan tidak ada yang keluar dari perangkatmu.",
   descPenkoJunior: "Baca cerita bergambar bersama, pilih akhir cerita atau buat buku sendiri. Kenali angka, berlatih mengetik dan buat gim pertamamu bersama Penko.",

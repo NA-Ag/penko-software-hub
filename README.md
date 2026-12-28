@@ -5,14 +5,13 @@ The website of Penko Software, split into two parts on one domain:
 - **Penko Plaza** (`/`) - our free, open-source (GPL-3.0) apps for office, learning, music, and creativity: what's new, the apps you can use today, what's next, and how the project is funded.
 - **Paid apps** (`/products/`) - our closed-source apps, which fund Penko Plaza. Each has its own product site with its own privacy policy, terms, guide and press kit, starting with **Penko Vox: Japanese** at `/vox/`.
 
-Installable, works offline, and available as a desktop app.
+Installable and works offline.
 
 **Live site:** https://penkosoftware.org/
 
 ## Features
 
 - **Installable & offline-first** - Works as a PWA; everything, including fonts, is cached for offline use
-- **Desktop app** - Packaged with Electron for Linux (AppImage/deb), Windows, and macOS
 - **16 languages, each with its own URLs** - English, Español, Français, Deutsch, Italiano, Português, Polski, Türkçe, Русский, Українська, हिन्दी, Bahasa Indonesia, Tiếng Việt, 中文, 日本語, 한국어. English lives at the root, other languages under `/<lang>/` (e.g. `/es/vox/`); every page is pre-rendered with translated titles, hreflang links and a sitemap, so each language can be found in search
 - **Light & dark mode** - Follows your system setting, remembered locally
 - **Accessible** - Keyboard navigable, screen-reader labelled, WCAG AA contrast, respects reduced motion, plus reading options (text size, Atkinson Hyperlegible or OpenDyslexic font, wider spacing, underlined links, reduced motion)
@@ -25,7 +24,6 @@ Installable, works offline, and available as a desktop app.
 - **Build Tool**: Vite 6 with `vite-plugin-pwa`
 - **Styling**: Tailwind CSS 3 (compiled at build time, no CDN)
 - **Icons**: Lucide React
-- **Desktop**: Electron + electron-builder
 - **Tests**: Vitest
 
 ## Getting Started
@@ -50,8 +48,6 @@ Open http://localhost:3000
 | `npm run build` | Type-check, build, and pre-render every page in every language into `dist/` |
 | `npm run fetch:steam-media` | Re-sync Penko Vox screenshots and trailer from Steam now (also runs automatically before `dev` and `build`) |
 | `npm run preview` | Serve the production build locally |
-| `npm run electron:dev` | Run the desktop app against the dev server |
-| `npm run electron:build` | Build desktop installers into `release/` |
 | `node generate-icons.js` | Regenerate the favicon and app icons from the Penko sprite |
 
 ## Project Structure
@@ -69,7 +65,6 @@ penko-software-hub/
 ├── penko_anim/             # Mascot animation frames (16x16 pixel grids)
 ├── assets/                 # Images bundled by Vite (Vox art)
 ├── public/                 # Static files (favicon, PWA icons, social image, CNAME)
-├── electron/               # Desktop app entry point
 ├── tests/                  # Vitest suites
 ├── i18n/
 │   ├── index.ts            # Language list, picker names, and lazy locale loaders
@@ -83,7 +78,7 @@ penko-software-hub/
 
 ### Pages
 
-Every page is its own HTML file, so each URL works on GitHub Pages, offline, and in the desktop app. Each file sets `data-page` (which page to render) and `data-root` (the path back to the site root, used for links).
+Every page is its own HTML file, so each URL works on GitHub Pages and offline. Each file sets `data-page` (which page to render) and `data-root` (the path back to the site root, used for links).
 
 At build time, `scripts/prerender.mjs` renders every page in every language (via `prerender/server.tsx`) into finished HTML: English at the paths below, other languages under `/<lang>/` with `data-lang` set. On the live site the language picker moves between these URLs, and an English URL opened by someone who prefers another language redirects to it. The dev server has no language folders, so there the language switches in place.
 
