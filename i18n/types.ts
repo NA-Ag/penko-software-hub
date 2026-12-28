@@ -122,6 +122,9 @@ export interface Translation {
   newsUpdate2: string;
   newsUpdate3: string;
   newsUpdate4: string;
+  newsUpdate5: string;
+  newsUpdate6: string;
+  newsUpdate7: string;
 
   // UI labels & support section
   navLanguage: string;

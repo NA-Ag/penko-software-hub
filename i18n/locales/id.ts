@@ -99,7 +99,10 @@ export const ui: Translation = {
   newsUpdate1: "Penko Vox: Japanese v2.5.0 · 12 bahasa antarmuka, termasuk lima bahasa baru",
   newsUpdate2: 'Penko Reader 3.0 kini menjadi aplikasi baca lengkap: pustaka, pembaca berhalaman, baca nyaring, dan RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: kursus sempoa lengkap dari manik pertama hingga hitung mental, dalam 16 bahasa.',
-  newsUpdate4: 'Penko Tune kini menjadi pemutar privat untuk musikmu sendiri, dengan berbagi terenkripsi antarteman.',
+  newsUpdate4: "Penko Tune kini menjadi pemutar privat untuk musikmu sendiri, dengan sesi mendengarkan langsung bersama teman.",
+  newsUpdate5: "28 Desember 2026: Penko Software berusia satu tahun. Terima kasih sudah ada di sini!",
+  newsUpdate6: "Enam aplikasi kantor baru menemani Penko Writer: Calc, Show, Paint, Thought, PDF, dan Forms. Pekerjaanmu tersimpan sendiri.",
+  newsUpdate7: "Kenalkan Penko Jr: cerita, sains, angka, dan permainan untuk si kecil, di satu tempat yang aman.",
 
   // UI labels & support section
   navLanguage: 'Bahasa',

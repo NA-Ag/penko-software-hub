@@ -98,7 +98,10 @@ export const ui: Translation = {
   newsUpdate1: "Penko Vox: Japanese v2.5.0 · Beşi yeni, 12 arayüz dili",
   newsUpdate2: 'Penko Reader 3.0 ile tam bir okuma uygulaması oldu: kütüphane, sayfalı okuyucu, sesli okuma ve RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: ilk boncuktan zihinden hesaba eksiksiz bir abaküs kursu, 16 dilde.',
-  newsUpdate4: 'Penko Tune artık kendi müziklerin için gizli bir oynatıcı; arkadaşlar arasında şifreli paylaşım da var.',
+  newsUpdate4: "Penko Tune artık kendi müziklerin için gizli bir oynatıcı; arkadaşlarla canlı dinleme oturumları da var.",
+  newsUpdate5: "28 Aralık 2026: Penko Software bir yaşında. Burada olduğun için teşekkürler!",
+  newsUpdate6: "Penko Writer’a altı yeni ofis uygulaması katıldı: Calc, Show, Paint, Thought, PDF ve Forms. Çalışmaların kendiliğinden kaydedilir.",
+  newsUpdate7: "Penko Jr ile tanış: küçükler için hikâyeler, bilim, sayılar ve oyunlar tek bir güvenli yerde.",
 
   // UI labels & support section
   navLanguage: 'Dil',

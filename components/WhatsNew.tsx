@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, Calculator, LucideIcon, Music } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Briefcase, Cake, Calculator, LucideIcon, Music, Shapes } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { PRODUCTS } from '../constants';
 import { sitePath } from '../lib/sitePaths';
@@ -9,6 +9,9 @@ import voxCapsuleUrl from '../assets/vox_capsule.svg';
 const liveUrl = (id: string) => PRODUCTS.find(p => p.id === id)?.liveUrl;
 
 const UPDATES: { text: keyof Translation; Icon: LucideIcon; href?: string }[] = [
+  { text: 'newsUpdate5', Icon: Cake },
+  { text: 'newsUpdate6', Icon: Briefcase, href: '#products' },
+  { text: 'newsUpdate7', Icon: Shapes, href: liveUrl('penko-junior') },
   { text: 'newsUpdate2', Icon: BookOpen, href: liveUrl('penko-reader') },
   { text: 'newsUpdate3', Icon: Calculator, href: liveUrl('penko-soroban') },
   { text: 'newsUpdate4', Icon: Music, href: liveUrl('penko-tune') },
@@ -30,7 +33,7 @@ const WhatsNew: React.FC = () => {
           {/* Featured: Penko Vox: Japanese, our paid app that funds the free ones */}
           <a
             href={sitePath('vox/')}
-            className="group md:col-span-3 lg:col-span-2 flex flex-col sm:flex-row gap-4 p-4 rounded-md bg-gradient-to-br from-[#0c0a12] via-[#1c1328] to-[#3c1a3b] border border-white/10 hover:brightness-110 transition"
+            className="group md:col-span-3 lg:col-span-2 lg:row-span-2 flex flex-col sm:flex-row gap-4 p-4 rounded-md bg-gradient-to-br from-[#0c0a12] via-[#1c1328] to-[#3c1a3b] border border-white/10 hover:brightness-110 transition"
           >
             <img
               src={voxCapsuleUrl}
@@ -64,7 +67,7 @@ const WhatsNew: React.FC = () => {
               </>
             );
             return href ? (
-              <a key={text} href={href} target="_blank" rel="noreferrer" className={`group ${cardClass} hover:border-amber-300 dark:hover:border-amber-500/40 transition-colors`}>
+              <a key={text} href={href} {...(href.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })} className={`group ${cardClass} hover:border-amber-300 dark:hover:border-amber-500/40 transition-colors`}>
                 {body}
               </a>
             ) : (

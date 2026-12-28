@@ -50,7 +50,7 @@ describe('Penko Plaza page', () => {
     const directory=within(document.getElementById('products')!);
     await user.click(directory.getByRole('button',{name:'Penko '+name}));
     expect(directory.getByRole('heading',{name:'Penko '+name})).toBeTruthy();
-    expect(directory.getByRole('link').getAttribute('href')).toBe('https://'+name.toLowerCase()+'.penkosoftware.org/');
+    expect(directory.getByRole('link', { name: /Launch/ }).getAttribute('href')).toBe('https://'+name.toLowerCase()+'.penkosoftware.org/');
   });
 
   it('footer links to the Plaza privacy policy and to the paid apps', () => {
@@ -108,7 +108,8 @@ describe('Penko Plaza page', () => {
     await user.click(directory.getByRole('button', { name: 'Penko Jr' }));
     expect(directory.getByRole('heading', { name: 'Penko Jr' })).toBeTruthy();
     expect(directory.getByText('Story creator')).toBeTruthy();
-    expect(directory.getByRole('link').getAttribute('href')).toBe('https://jr.penkosoftware.org/');
+    expect(directory.getByRole('link', { name: /Launch/ }).getAttribute('href')).toBe('https://jr.penkosoftware.org/');
+    expect(directory.getByRole('link', { name: /Code/ }).getAttribute('href')).toBe('https://github.com/NA-Ag/penko-jr');
   });
 
   it('features Writer, keeps roadmap apps out of the directory and opens Tune under Music', async()=>{

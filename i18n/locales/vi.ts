@@ -116,7 +116,10 @@ export const ui: Translation = {
   newsUpdate1: "Penko Vox: Japanese v2.5.0 · 12 ngôn ngữ giao diện, gồm năm ngôn ngữ mới",
   newsUpdate2: 'Penko Reader 3.0 nay là ứng dụng đọc hoàn chỉnh: thư viện, trình đọc phân trang, đọc to và RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: khóa học bàn tính đầy đủ, từ hạt đầu tiên đến tính nhẩm, bằng 16 ngôn ngữ.',
-  newsUpdate4: 'Penko Tune nay là trình phát riêng tư cho nhạc của bạn, có chia sẻ mã hóa giữa bạn bè.',
+  newsUpdate4: "Penko Tune nay là trình phát riêng tư cho nhạc của bạn, có các phiên nghe trực tiếp cùng bạn bè.",
+  newsUpdate5: "28 tháng 12 năm 2026: Penko Software tròn một tuổi. Cảm ơn bạn đã ở đây!",
+  newsUpdate6: "Sáu ứng dụng văn phòng mới cùng Penko Writer: Calc, Show, Paint, Thought, PDF và Forms. Công việc của bạn được tự động lưu.",
+  newsUpdate7: "Làm quen với Penko Jr: truyện, khoa học, con số và trò chơi cho các bé, ở một nơi an toàn.",
 
   // UI labels & support section
   navLanguage: 'Ngôn ngữ',

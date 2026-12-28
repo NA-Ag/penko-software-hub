@@ -107,7 +107,10 @@ export const ui: Translation = {
   newsUpdate1: "Penko Vox: Japanese v2.5.0 · 새 언어 5개를 포함해 총 12개 언어로 인터페이스 제공",
   newsUpdate2: 'Penko Reader 3.0은 완전한 독서 앱이 되었습니다: 서재, 페이지 리더, 소리 내어 읽기, RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: 첫 주판알부터 암산까지 배우는 완전한 주판 강좌, 16개 언어 지원.',
-  newsUpdate4: 'Penko Tune이 내 음악을 위한 비공개 플레이어로 바뀌었고, 친구 간 암호화 공유도 지원합니다.',
+  newsUpdate4: "Penko Tune이 내 음악을 위한 비공개 플레이어로 바뀌었고, 친구와 실시간으로 함께 들을 수 있습니다.",
+  newsUpdate5: "2026년 12월 28일, Penko Software가 한 살이 되었습니다. 함께해 주셔서 감사합니다!",
+  newsUpdate6: "Penko Writer에 새로운 오피스 앱 6개가 더해졌습니다: Calc, Show, Paint, Thought, PDF, Forms. 작업은 자동으로 저장됩니다.",
+  newsUpdate7: "Penko Jr를 만나 보세요. 어린아이를 위한 이야기, 과학, 숫자, 게임을 안전한 한곳에 모았습니다.",
 
   // UI labels & support section
   navLanguage: '언어',

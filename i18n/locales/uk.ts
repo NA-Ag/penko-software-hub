@@ -98,7 +98,10 @@ export const ui: Translation = {
   newsUpdate1: "Penko Vox: Japanese v2.5.0 · 12 мов інтерфейсу, зокрема п’ять нових",
   newsUpdate2: 'Penko Reader 3.0 став повноцінним застосунком для читання: бібліотека, посторінкова читалка, читання вголос і RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: повний курс соробану, від першої кісточки до ментальної лічби, 16 мовами.',
-  newsUpdate4: 'Penko Tune тепер приватний плеєр для вашої музики із зашифрованим обміном між друзями.',
+  newsUpdate4: "Penko Tune тепер приватний плеєр для вашої музики, де можна слухати її разом із друзями наживо.",
+  newsUpdate5: "28 грудня 2026 року: Penko Software виповнюється рік. Дякуємо, що ви з нами!",
+  newsUpdate6: "До Penko Writer приєдналися шість нових офісних застосунків: Calc, Show, Paint, Thought, PDF і Forms. Робота зберігається сама.",
+  newsUpdate7: "Знайомтеся: Penko Jr. Історії, наука, числа та ігри для найменших в одному безпечному місці.",
 
   // UI labels & support section
   navLanguage: 'Мова',

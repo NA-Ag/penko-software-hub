@@ -98,7 +98,10 @@ export const ui: Translation = {
   newsUpdate1: "Penko Vox: Japanese v2.5.0 · Interfaccia in 12 lingue, di cui cinque nuove",
   newsUpdate2: 'Penko Reader 3.0 diventa un\'app di lettura completa: libreria, lettore impaginato, lettura ad alta voce e RSVP.',
   newsUpdate3: 'Penko Soroban 2.0: un corso completo di abaco, dal primo grano al calcolo mentale, in 16 lingue.',
-  newsUpdate4: 'Penko Tune ora è un lettore privato per la tua musica, con condivisione cifrata tra amici.',
+  newsUpdate4: "Penko Tune ora è un lettore privato per la tua musica, con sessioni di ascolto dal vivo tra amici.",
+  newsUpdate5: "28 dicembre 2026: Penko Software compie un anno. Grazie di essere qui!",
+  newsUpdate6: "Sei nuove app per l’ufficio si uniscono a Penko Writer: Calc, Show, Paint, Thought, PDF e Forms. Il tuo lavoro si salva da solo.",
+  newsUpdate7: "Scopri Penko Jr: storie, scienza, numeri e giochi per i più piccoli, in un unico posto sicuro.",
 
   // UI labels & support section
   navLanguage: 'Lingua',
