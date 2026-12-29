@@ -33,6 +33,7 @@ export default defineConfig(({ isSsrBuild }) => {
           input: {
             main: r('index.html'),
             plazaPrivacy: r('privacy.html'),
+            apps: r('apps/index.html'),
             products: r('products/index.html'),
             volunteer: r('volunteer/index.html'),
             vox: r('vox/index.html'),

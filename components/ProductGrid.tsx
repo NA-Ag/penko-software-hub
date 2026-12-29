@@ -6,6 +6,8 @@ import { useApp } from '../AppContext';
 import { PenkoIcon } from './PenkoIcon';
 import { getAppCostume, getDescriptionKey } from './productMeta';
 import { CATEGORY_COLORS, CATEGORY_LABEL_KEYS } from './categoryStyles';
+import { sitePath } from '../lib/sitePaths';
+import { APP_SLUGS } from '../i18n/taglines';
 import { usePenkoPose } from '../hooks/usePenkoPose';
 
 const statusLabel = {rc:'statusRC', live:'statusLive', beta:'statusBeta', alpha:'statusAlpha', 'coming-soon':'statusComingSoon'} as const;
@@ -85,6 +87,9 @@ export default function ProductGrid() {
               {app.repoUrl && <a href={app.repoUrl} target="_blank" rel="noreferrer" className="inline-flex gap-2 items-center py-3 text-sm font-semibold underline-offset-4 hover:underline">
                 <Github size={16}/>{t.projectButtonCode}
               </a>}
+              {APP_SLUGS.filter(slug => app.id === (slug === 'jr' ? 'penko-junior' : `penko-${slug}`)).map(slug => (
+                <a key={slug} href={sitePath(`apps/${slug}/`)} className="py-3 text-sm font-semibold underline-offset-4 hover:underline">{t.whatsNewVoxCta}</a>
+              ))}
             </div>
           </div>
           <div>

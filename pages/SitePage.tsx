@@ -4,6 +4,8 @@ import { useApp } from '../AppContext';
 import { useDocs } from '../i18n/docs';
 import { sitePath } from '../lib/sitePaths';
 import PageShell from '../components/PageShell';
+import { AppPage, AppsPage } from './AppsPage';
+import type { AppSlug } from '../i18n/taglines';
 import StudioShell from './StudioShell';
 import DocPage from './DocPage';
 import ProductsPage from './ProductsPage';
@@ -12,7 +14,7 @@ import PressPage from './PressPage';
 import CreditsPage from './CreditsPage';
 import VolunteerPage from './VolunteerPage';
 
-export type PageId = 'plaza-privacy' | 'products' | 'volunteer' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
+export type PageId = 'plaza-privacy' | 'apps' | `app-${AppSlug}` | 'products' | 'volunteer' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
 
 // Renders the page named by <html data-page="...">; each page has its own HTML file
 const SitePage: React.FC<{ page: PageId }> = ({ page }) => {
@@ -25,6 +27,14 @@ const SitePage: React.FC<{ page: PageId }> = ({ page }) => {
     { label: t.voxJapaneseTitle, href: sitePath('vox/') },
     { label },
   ];
+
+  if (page === 'apps' || page.startsWith('app-')) {
+    return (
+      <PageShell area="plaza" brand="Penko Software" brandHref={sitePath('')} links={[{ href: sitePath('apps/'), label: t.navProjects }]}>
+        {page === 'apps' ? <AppsPage /> : <AppPage slug={page.slice(4) as AppSlug} />}
+      </PageShell>
+    );
+  }
 
   switch (page) {
     case 'plaza-privacy':

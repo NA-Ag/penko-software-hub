@@ -169,3 +169,23 @@ it('links to the main Vox sections and keeps the trailer inactive during gallery
   expect(gallery.getByRole('button',{name:docs.vox.media.playTrailer})).toBeTruthy();
   expect(document.querySelector('video')).toBeNull();
 });
+
+it('each app has its own page with its links, its picture and the way back', async () => {
+  const { APP_SLUGS, TAGLINES } = await import('../i18n/taglines');
+  for (const slug of APP_SLUGS) {
+    renderPage(`app-${slug}`, '../../');
+    const main = within(document.querySelector('main')!);
+    expect(main.getByText(TAGLINES[slug].en)).toBeTruthy();
+    expect(main.getByRole('link', { name: 'Launch App' }).getAttribute('href')).toBe(`https://${slug}.penkosoftware.org/`);
+    expect(main.getByRole('link', { name: 'Code' }).getAttribute('href')).toBe(`https://github.com/NA-Ag/penko-${slug}`);
+    expect(document.querySelector('main img[src*=shots]')!.getAttribute('src')).toBe(`../../shots/${slug}.webp`);
+    expect(within(main.getByRole('navigation', { name: 'Breadcrumb' })).getByRole('link', { name: 'Apps' }).getAttribute('href')).toBe('../../apps/');
+    cleanup();
+  }
+});
+
+it('the list of apps links every app page', async () => {
+  const { APP_SLUGS } = await import('../i18n/taglines');
+  renderPage('apps', '../');
+  for (const slug of APP_SLUGS) expect(document.querySelector(`main a[href="../apps/${slug}/"]`)).toBeTruthy();
+});

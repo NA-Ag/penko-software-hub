@@ -1,4 +1,5 @@
 import type { Language } from '../i18n/types';
+import { APP_SLUGS, AppSlug } from '../i18n/taglines';
 
 // Every page is its own HTML file (see vite.config.ts), pre-rendered in every language:
 // English at the site root, other languages under /<lang>/ (e.g. /es/vox/). Each HTML file
@@ -10,6 +11,8 @@ import type { Language } from '../i18n/types';
 export type SitePath =
   | ''
   | 'privacy.html'
+  | 'apps/'
+  | `apps/${AppSlug}/`
   | 'products/'
   | 'volunteer/'
   | 'vox/'
@@ -19,11 +22,13 @@ export type SitePath =
   | 'vox/press/'
   | 'vox/credits/';
 
-export type PageKey = 'home' | 'plaza-privacy' | 'products' | 'volunteer' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
+export type PageKey = 'home' | 'plaza-privacy' | 'apps' | `app-${AppSlug}` | 'products' | 'volunteer' | 'vox' | 'vox-privacy' | 'vox-terms' | 'vox-guide' | 'vox-press' | 'vox-credits';
 
 export const PAGE_PATHS: Record<PageKey, SitePath> = {
   home: '',
   'plaza-privacy': 'privacy.html',
+  apps: 'apps/',
+  ...(Object.fromEntries(APP_SLUGS.map(slug => [`app-${slug}`, `apps/${slug}/`])) as Record<`app-${AppSlug}`, `apps/${AppSlug}/`>),
   products: 'products/',
   volunteer: 'volunteer/',
   vox: 'vox/',

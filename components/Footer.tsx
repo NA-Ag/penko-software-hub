@@ -60,6 +60,7 @@ const Footer: React.FC = () => {
           <div>
             <h2 className={headingClass}>{t.footerLinks}</h2>
             <ul className="space-y-2 text-sm">
+              <li><a href={sitePath('apps/')} className={linkClass}>{t.exploreAppsTitle}</a></li>
               <li><a href={`${HUB_REPO_URL}/issues`} target="_blank" rel="noreferrer" className={linkClass}>{t.supportIssuesTitle}</a></li>
               <li><a href={GITHUB_URL} target="_blank" rel="noreferrer" className={linkClass}>GitHub</a></li>
               <li><a href={`${HUB_REPO_URL}/blob/main/LICENSE.md`} target="_blank" rel="noreferrer" className={linkClass}>{t.footerLicense}</a></li>

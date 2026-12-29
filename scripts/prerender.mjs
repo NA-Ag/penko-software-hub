@@ -20,6 +20,8 @@ const { renderPage, LANGUAGES, PAGE_PATHS } = await import(pathToFileURL(join(ro
 // hreflang values: Chinese is written in Simplified script
 const HREFLANG = { zh: 'zh-Hans' };
 const escapeHtml = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// The app pages share one template; each is one folder deeper than it
+const isApp = page => page.startsWith('app-');
 const templateFile = path => (path === '' ? 'index.html' : path.endsWith('/') ? `${path}index.html` : path);
 const publicUrl = (lang, path) => SITE + (lang === 'en' ? '' : `${lang}/`) + path;
 
@@ -27,18 +29,19 @@ let count = 0;
 const sitemap = [];
 
 for (const [page, path] of Object.entries(PAGE_PATHS)) {
-  const template = readFileSync(join(dist, templateFile(path)), 'utf8');
+  const template = readFileSync(join(dist, templateFile(isApp(page) ? 'apps/' : path)), 'utf8').replace(/data-page="[^"]*"/, `data-page="${page}"`);
   const alternates = LANGUAGES.map(lang => ({ lang, href: publicUrl(lang, path) }));
 
   for (const lang of LANGUAGES) {
-    const extraDepth = lang === 'en' ? '' : '../';
+    const extraDepth = (lang === 'en' ? '' : '../') + (isApp(page) ? '../' : '');
     const siteRoot = extraDepth + (/data-root="([^"]*)"/.exec(template)?.[1] ?? './');
-    const { html, meta } = await renderPage(page, lang, siteRoot);
+    const { html, meta, image, facts } = await renderPage(page, lang, siteRoot);
 
     const head = [
       `<link rel="canonical" href="${publicUrl(lang, path)}" />`,
       ...alternates.map(a => `<link rel="alternate" hreflang="${HREFLANG[a.lang] ?? a.lang}" href="${a.href}" />`),
       `<link rel="alternate" hreflang="x-default" href="${publicUrl('en', path)}" />`,
+      ...(facts ? [`<script type="application/ld+json">${JSON.stringify(facts).replace(/</g, '\\u003c')}</script>`] : []),
     ].join('\n    ');
 
     let out = template
@@ -53,7 +56,8 @@ for (const [page, path] of Object.entries(PAGE_PATHS)) {
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${publicUrl(lang, path)}"`)
       .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${escapeHtml(meta.title)}"`)
       .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${escapeHtml(meta.description)}"`)
-      .replace('</head>', `    ${head}\n  </head>`)
+      .replace(/(<meta property="og:image" content=")[^"]*"/, (all, start) => image ? `${start}${image}"` : all)
+      .replace('</head>', () => `    ${head}\n  </head>`)
       // Server-rendered asset URLs are root-absolute; make them relative to this page
       .replace('<div id="root"></div>', `<div id="root">${html.replace(/(src|href)="\/(assets|media)\//g, `$1="${siteRoot}$2/`)}</div>`);
     if (!out.includes('data-lang=')) out = out.replace('<html', `<html data-lang="${lang}"`);
